@@ -19,8 +19,8 @@ function createCoauthorGraph(canvas, people, papersByName, onSelect) {
   let first = 0;
   for (const [i, slots] of [2, 4, 7, 11, 14].entries()) {
     if (first >= people.length) break;
-    orbits.push({ first, size: Math.min(slots, people.length-first), radius: .237 + i*.18,
-      phase: [.45, 1.18, .4, .08, .56][i], tilt: [.08, -.05, .04, -.055, .028][i] });
+    orbits.push({ first, size: Math.min(slots, people.length-first), radius: .26 + i*.174,
+      phase: [.45, 1.21, .61, .08, .65][i], tilt: [.09, .004, -.028, -.01, .01][i] });
     first += slots;
   }
   while (first < people.length) {
@@ -32,39 +32,64 @@ function createCoauthorGraph(canvas, people, papersByName, onSelect) {
   const nodes = orbits.flatMap((orbit, ring) => Array.from({ length: orbit.size }, (_, i) => {
     const id = orbit.first+i;
     const count = papersByName.get(people[id]).length;
-    return { id, count, orbit, ring, phase: orbit.phase+tau*i/orbit.size, color: colors[Math.min(count,3)-1] };
+    return { id, count, orbit, ring, phase: orbit.phase+tau*i/orbit.size + Math.sin(137.82*id)*.045, color: colors[Math.min(count,3)-1] };
   }));
 
+  const shade = createPlanetMaterials();
+  // A faint debris belt occupies the gap between the third and fourth tracks.
+  const debris=Array.from({length: 960}, (_,i) => ({
+    angle:i*2.399963,
+    orbit:{radius:.71+.022*Math.cos(i*1.245)+.012*Math.cos(i*.76),tilt:.014*Math.sin(i*.98)},
+    size:.4+.73*Math.sin(i*12.7)**6
+  }));
+  const dust = new Image();
+  const core = new Image();
+  dust.onload = () => { if (w) {makeSky(); invalidate();} };
+  core.onload = invalidate;
+
+  // Keep the large textures off the homepage and the paper reading view.
   function makeSky() {
+    if (!dust.src) {
+      dust.src = 'images/stellar-dust.webp';
+      core.src = 'images/stellar-core.webp';
+    }
     sky.width = canvas.width;
     sky.height = canvas.height;
     const bg = sky.getContext('2d');
     bg.scale(pixelRatio, pixelRatio);
-    bg.fillStyle = '#040d21';
+    bg.fillStyle = '#030915';
     bg.fillRect(0,0,w,h);
-    let seed = 71;
-    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const haze = (x,y,r,color) => {
-      const gradient = bg.createRadialGradient(x,y,0,x,y,r);
-      gradient.addColorStop(0,color);
-      gradient.addColorStop(1,'transparent');
-      bg.fillStyle = gradient;
-      bg.fillRect(x-r,y-r,2*r,2*r);
-    };
-    bg.globalCompositeOperation = 'lighter';
-    haze(w*.38,h*.46,w*.57,'#0a2149');
-    haze(w*.82,h*.26,w*.35,'#092747');
-    for (let i=0;i<125;i++) {
-      const x=random()*w;
-      const y=h*(.82-.7*x/w+(random()+random()-1)*.46);
-      haze(x,y,h*(.04+.32*random()),i%2 ? '#294ca11a' : '#3154a216');
+    if (dust.naturalWidth) {
+      const span=Math.max(2*h,w);
+      bg.drawImage(dust,(w-span)/2,(h-span/2)/2,span,span/2);
     }
-    for (let i=0;i<w*h/330;i++) {
-      const x=random()*w, y=random()*h, size=.22+.82*random()**4;
-      bg.fillStyle = 'rgba(205,231,255,'+(.12+.72*random()**2)+')';
-      bg.beginPath(); bg.arc(x,y,size,0,tau); bg.fill();
-      if (size>.98) haze(x,y,4,'#739fff66');
+    let seed=39;
+    const rand=()=>(seed=Math.imul(seed,16807)>>>0)/4294967296;
+    bg.globalCompositeOperation='lighter';
+    for(let i=0;i<w*h/115;i++) {
+      const x=rand()*w, y=rand()*h, intensity=rand()**7;
+      bg.globalAlpha=.15+.8*rand();
+      bg.fillStyle=rand()>.8?'#ffe2bf':'#b9ddff';
+      bg.beginPath();bg.arc(x,y,.21+.65*intensity,0,tau);bg.fill();
+      if (intensity>.968) {
+        const r=3+rand()*6;
+        const light=bg.createRadialGradient(x,y,0,x,y,r);
+        light.addColorStop(0,'#caeaffd9');
+        light.addColorStop(.23,'#7aa9ff4a');
+        light.addColorStop(1,'#409fff00');
+        bg.fillStyle=light; bg.fillRect(x-r,y-r,r*2,r*2);
+        if (i%3===0) {
+          bg.fillStyle='#cce6ff61';bg.fillRect(x-r,y,r*2,.55);bg.fillRect(x,y-r,.55,r*2);
+        }
+      }
     }
+    bg.globalAlpha=1;
+    bg.globalCompositeOperation='source-over';
+    const fade=bg.createLinearGradient(0,0,0,h);
+    fade.addColorStop(0,'#040c1d'); fade.addColorStop(.19,'#040c1d00');
+    fade.addColorStop(.82,'#040c1d00'); fade.addColorStop(1,'#040c1d');
+    bg.fillStyle=fade;
+    bg.fillRect(0,0,w,h);
   }
 
   function resize() {
@@ -78,11 +103,12 @@ function createCoauthorGraph(canvas, people, papersByName, onSelect) {
     canvas.width = w*pixelRatio;
     canvas.height = h*pixelRatio;
     ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+    ctx.imageSmoothingQuality='high';
     makeSky();
     invalidate();
   }
 
-  function project(orbit, angle) {
+  function project(orbit, angle, planet = false) {
     const r = orbit.radius/outer;
     const x = r*Math.cos(angle);
     const radial = r*Math.sin(angle);
@@ -93,9 +119,13 @@ function createCoauthorGraph(canvas, people, papersByName, onSelect) {
     const forward = x*Math.sin(yaw) + z*Math.cos(yaw);
     const depth = forward*Math.cos(pitch) - y*Math.sin(pitch);
     const perspective = 4.6/(4.6-depth);
+    const vertical=y*Math.cos(pitch)+forward*Math.sin(pitch);
+    // Direction from the planet to the star in camera space.
+    const light=planet ? [-side/r, -vertical/r, -depth/r] : null;
     return {
+      light,
       x:w/2+scale*side*perspective,
-      y:h*.455+scale*(y*Math.cos(pitch)+forward*Math.sin(pitch))*perspective,
+      y:h*.455+scale*vertical*perspective,
       depth, perspective
     };
   }
@@ -115,46 +145,63 @@ function createCoauthorGraph(canvas, people, papersByName, onSelect) {
     const {x,y,r} = star;
     ctx.save();
     ctx.globalCompositeOperation='lighter';
-    glow(x,y,r*5.6,'#ff7b1239');
-    glow(x,y,r*2.6,'#ff871898');
-    glow(x,y,r*1.42,'#ffbd42ff');
     ctx.translate(x,y);
-    ctx.rotate(clock*.024);
-    for (let i=0;i<110;i++) {
-      const length = r*(1.14+.24*Math.sin(i*71)**8+.1*Math.cos(i*17+clock));
-      ctx.rotate(tau/110);
-      ctx.strokeStyle='#ffb84e47';ctx.lineWidth=.8;
-      ctx.beginPath();ctx.moveTo(0,r*.88);ctx.lineTo(0,length);ctx.stroke();
+    glow(0,0,r*6,'#ff6c091f');
+    glow(0,0,r*2.6,'#ff740c46');
+    ctx.save();
+    ctx.scale(1,.028);
+    glow(0,0,r*8,'#ffad4855');
+    ctx.restore();
+    ctx.rotate(clock*.018);
+    if (core.naturalWidth) {
+      ctx.globalCompositeOperation='screen';
+      ctx.drawImage(core,-r*2.8,-r*2.8,r*5.6,r*5.6);
+    } else {
+      circle(0,0,r,'#ffca56');
     }
     ctx.restore();
-    const g=ctx.createRadialGradient(x-r*.2,y-r*.2,r*.2,x,y,r);
-    g.addColorStop(0,'#ffffee');g.addColorStop(.7,'#ffe496');g.addColorStop(1,'#ffa32f');
-    circle(x,y,r,g);
   }
 
-  function drawPlanet(p, focus, related) {
-    const {x,y,r,color,id}=p;
-    const angle=Math.atan2(star.y-y,star.x-x);
-    const dx=Math.cos(angle), dy=Math.sin(angle);
-    const lit=id===focus;
+  // Draw the far arc under the sphere and the near arc over it.
+  function rings(p, near) {
+    const {x,y,r,id}=p;
     ctx.save();
-    if (matches && !matches.has(id) && !lit) ctx.globalAlpha=.22;
-    else if (focus>=0 && !lit && !related.has(people[id])) ctx.globalAlpha=.46;
-    glow(x,y,r*(lit?3.5:2.15),color+(lit?'b0':'63'));
-    const shade=ctx.createRadialGradient(x+dx*r*.58,y+dy*r*.58,.1,x,y,r*1.1);
-    shade.addColorStop(0,'#f2fbff');shade.addColorStop(.32,color);
-    shade.addColorStop(.76,p.count===2?'#0e757e':p.count===1?'#3d56ad':'#176bca');
-    shade.addColorStop(1,'#09183c');
-    circle(x,y,r,shade);
-    ctx.strokeStyle=color+'be';ctx.lineWidth=.8;ctx.stroke();
+    ctx.translate(x,y);
+    ctx.rotate(id===0 ? -.34 : .41);
+    const angle=.24+.27*Math.sin(pitch);
+    const a=near ? 0 : Math.PI;
+    for (const [radius,width,opacity] of [[1.31,.11,.22],[1.48,.21,.72],[1.64,.06,.55],[1.79,.12,.42],[1.94,.025,.65]]) {
+      ctx.beginPath();
+      ctx.ellipse(0,0,r*radius,r*radius*angle,0,a,a+Math.PI);
+      ctx.lineWidth=Math.max(.48,r*width*.5);
+      ctx.strokeStyle='rgba(211,225,237,'+opacity*(near ? .78 : .49)+')';
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawPlanet(p,focus,related) {
+    const {x,y,r,color,id}=p;
+    const lit=id===focus;
+    const ringed=id===0 || id===4 || id===11;
+    ctx.save();
+    if (matches && !matches.has(id) && !lit) ctx.globalAlpha=.24;
+    else if (focus>=0 && !lit && !related.has(people[id])) ctx.globalAlpha=.49;
+    if (ringed) rings(p,false);
+    if (lit) glow(x,y,r*2.6,color+'64');
+    ctx.drawImage(shade(p),x-r,y-r,r*2,r*2);
+    ctx.lineWidth=.75;
+    ctx.strokeStyle=color+'5e';
+    ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.stroke();
+    if (ringed) rings(p,true);
     if (lit || id===selected) {
-      ctx.strokeStyle='#b4f6ff';ctx.lineWidth=1.4;
-      for (let i=0;i<4;i++) {
-        const start=i*tau/4+clock*.24;
-        ctx.beginPath();ctx.arc(x,y,r+5,start,start+1.12);ctx.stroke();
+      ctx.strokeStyle='#adf0ff';ctx.lineWidth=1.2;
+      for(let i=0;i<4;i++) {
+        const start=(i+.32)*tau/4;
+        ctx.beginPath();ctx.arc(x,y,r+6,start,start+.56);ctx.stroke();
       }
     } else if (related.has(people[id])) {
-      ctx.strokeStyle=color+'a0';
+      ctx.strokeStyle=color+'82';
       ctx.beginPath();ctx.arc(x,y,r+2.8,0,tau);ctx.stroke();
     }
     ctx.restore();
@@ -162,22 +209,27 @@ function createCoauthorGraph(canvas, people, papersByName, onSelect) {
 
   function drawLabels(focus) {
     const compact=w<640;
-    const bounds=projected.map(p=>[p.x-p.r-2,p.y-p.r-2,p.x+p.r+2,p.y+p.r+2]);
+    const bounds=projected.map(p=>{
+      const rx=(p.id===0 || p.id===4 || p.id===11 ? 1.8 : 1)*p.r;
+      return [p.x-rx-2,p.y-p.r-2,p.x+rx+2,p.y+p.r+2];
+    });
     bounds.push([star.x-star.r-4,star.y-star.r-4,star.x+star.r+4,star.y+star.r+4]);
     function label(p,name,important,isSun=false) {
-      const font=compact?12:14;
+      const font=compact?11:13;
       ctx.font=(important?'650 ':'500 ')+font+'px "Segoe UI",Arial,sans-serif';
       const width=ctx.measureText(name).width;
-      const offset=p.r+font+2;
-      const spots=[[p.x,p.y+offset],[p.x,p.y-offset],[p.x+width/2+offset,p.y],[p.x-width/2-offset,p.y]];
+      const offset=p.r+font+5;
+      const direction=p.y<star.y ? -1 : 1;
+      const spots=[[p.x,p.y+direction*offset],[p.x,p.y-direction*offset],
+        [p.x+width/2+offset,p.y],[p.x-width/2-offset,p.y]];
       for (let i=0;i<spots.length;i++) {
         const x=clamp(spots[i][0],width/2+10,w-width/2-10);
         const y=clamp(spots[i][1],15,h-15);
-        const box=[x-width/2-4,y-font*.66,x+width/2+4,y+font*.66];
+        const box=[x-width/2-7,y-font*.7,x+width/2+7,y+font*.7];
         if (bounds.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1]) && (!important || i<3)) continue;
         bounds.push(box);
         ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
-        ctx.lineWidth=4;ctx.strokeStyle='#05122abf';ctx.strokeText(name,x,y);
+        ctx.lineWidth=3;ctx.strokeStyle='#030817a6';ctx.strokeText(name,x,y);
         ctx.fillStyle=isSun?'#fff0ca':important?'#ffffff':'#c9e2ff';ctx.fillText(name,x,y);
         break;
       }
@@ -186,7 +238,7 @@ function createCoauthorGraph(canvas, people, papersByName, onSelect) {
     label(star,ownerName,true,true);
     projected.forEach(p=>{
       if (p.id===focus || (matches && !matches.has(p.id))) return;
-      if (matches || p.id<(compact?4:7) || p.id===selected)
+      if (matches || p.id<(compact?4:6) || p.id===selected)
         label(p,people[p.id],false);
     });
   }
@@ -195,9 +247,17 @@ function createCoauthorGraph(canvas, people, papersByName, onSelect) {
     const focus = hovered>=0 ? hovered : selected;
     const related = new Set(focus<0?[]:papersByName.get(people[focus]).flatMap(p=>p.people));
     scale = Math.min(w*.44,h*.395/Math.max(.35, Math.sin(pitch)))*zoom;
-    const unit = clamp(w/960,.76,1)*Math.sqrt(zoom);
-    star = {x:w*.5,y:h*.455,r:unit*24};
+    const unit = clamp(w/960,.54,1)*Math.sqrt(zoom);
+    star = {x:w*.5,y:h*.455,r:unit*(w<640?22:32)};
     ctx.drawImage(sky,0,0,w,h);
+    if (w>=640) {
+      ctx.fillStyle='#bdd6fa59';
+      for (const rock of debris) {
+        const pos=project(rock.orbit,rock.angle+clock*.014);
+        const d=rock.size*pos.perspective*unit;
+        ctx.fillRect(pos.x,pos.y,d,d);
+      }
+    }
     for (const orbit of orbits) {
       const lit = nodes[focus]?.orbit === orbit;
       ctx.beginPath();
@@ -205,12 +265,15 @@ function createCoauthorGraph(canvas, people, papersByName, onSelect) {
         const p = project(orbit,i*tau/160);
         if (i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
       }
-      ctx.lineWidth=lit?1.45:1;
-      ctx.strokeStyle=lit?'#68cfff94':'#88bfff4d';ctx.stroke();
+      ctx.lineWidth=lit?1.2:.85;
+      ctx.strokeStyle=lit?'#88d9ff9a':'#9dc3ef36';ctx.stroke();
     }
     projected=nodes.map(node=>{
-      const pos=project(node.orbit,node.phase+clock*.055/(1+.36*node.ring));
-      return {...node,...pos,r:(3+3.35*Math.sqrt(node.count))*unit*pos.perspective};
+      const speed=.064*(orbits[0].radius/node.orbit.radius)**1.5;
+      const pos=project(node.orbit,node.phase+clock*speed,true);
+      const radius=3.1+6.1*Math.sqrt(node.count);
+      const emphasis=node.id===selected ? 1.45 : 1;
+      return {...node,...pos,r:radius*unit*pos.perspective*emphasis};
     });
     if (focus>=0) {
       const p=projected[focus];

@@ -140,7 +140,7 @@ h1{font-size:20px}
 /* 3D coauthor map */
 #network {
   position: relative; margin-top: 22px; border-radius: 16px; overflow: hidden;
-  background: radial-gradient(ellipse at 47% 46%, #102b52, #081932 64%, #07152b);
+  background: #040c1d;
   color: #edf7ff; box-shadow: 0 9px 32px #00285813;
 }
 [data-theme="dark"] #network { border: 1px solid var(--line); }
