@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Research Atlas · Wenzheng Jiang</title>
+  <link rel="icon" href="images/icon/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/atlas.css">
+  <script defer src="assets/atlas-data.js"></script>
+  <script defer src="assets/coauthor-graph.js"></script>
+  <script defer src="assets/atlas.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="index.html#research-interests">
+        <svg class="wordmark" viewBox="0 0 106 40" role="img" aria-label="Kong">
+          <g transform="translate(5 1) skewX(-7)" fill="currentColor" fill-rule="evenodd">
+            <path d="M0 0h8v12L18 0h10L15 14l12 16H17L9.5 19 8 21v9H0Z"/>
+            <path d="M37.5 7a12 11.8 0 1 0 0 23.6 12 11.8 0 1 0 0-23.6Zm0 6.3c6 0 6 11 0 11s-6-11 0-11Z"/>
+            <path d="M52 7.6h7.3v2.8C63.7 4.6 74 6 74 15.5V30h-7.6V17c0-5-6.8-4.6-6.8.6V30H52Z"/>
+            <path d="M93 7.6h7.4v20c0 11-12.6 14-22.8 8l2.9-5.4C87 34.1 93 33 93 27.1V26c-6 6.5-16.6 1.5-16.6-7.9S87 3.6 93 10Zm-4.6 5.7c-6 0-6 10 0 10s6-10 0-10Z"/>
+          </g>
+        </svg>
+        <strong>Wenzheng Jiang</strong>
+      </a>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="search" autocomplete="off" aria-label="Search papers"><kbd>/</kbd>
+      </label>
+      <button class="control" id="lang">中文</button>
+      <button class="control" id="theme" aria-label="Dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="row">
+      <h1>Research Atlas</h1>
+      <div class="tools">
+        <span class="index"></span>
+        <div class="step">
+          <button id="prev"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button id="next"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <a class="control" id="switch-view" href="#coauthors">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>
+          <span></span>
+        </a>
+      </div>
+    </div>
+    <div class="shell">
+      <aside></aside>
+      <div id="stage"></div>
+    </div>
+    <section id="network" hidden>
+      <div class="graph-toolbar">
+        <button class="directory" aria-expanded="false" aria-controls="authors">
+          <span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="legend"></div>
+        <div class="view-controls">
+          <button id="rotate" aria-pressed="false">
+            <svg class="play" viewBox="0 0 24 24"><path d="M7 4v16l12-8Z"/></svg>
+            <svg class="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+          <button id="out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <button id="in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button id="home-view"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1.4 7"/></svg></button>
+        </div>
+      </div>
+      <div id="authors" hidden></div>
+      <canvas id="map" tabindex="0" aria-describedby="map-help"></canvas>
+      <p id="map-help"></p>
+      <div class="details" aria-live="polite"></div>
+    </section>
+    <a class="back" href="index.html#research-interests"></a>
+  </main>
+  <dialog>
+    <div class="row"><strong></strong><button class="control" id="close">✕</button></div>
+    <img alt="">
+  </dialog>
+</body>
+</html>

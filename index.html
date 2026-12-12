@@ -7,26 +7,74 @@
   <meta name="author" content="Wenzheng Jiang">
   <meta name="description" content="Academic homepage of Wenzheng Jiang (江文钲), a Ph.D. student at the National University of Defense Technology working on LLMs, agents, AI safety, and federated learning.">
   <link rel="icon" type="image/svg+xml" href="images/icon/favicon.svg">
+  <script>
+    try {
+      if (localStorage.getItem('homepage-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <link rel="stylesheet" type="text/css" href="stylesheet.css">
 </head>
 <body>
-  <table id="about" class="page-section profile-table" style="border:0;border-spacing:0;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-    <tr>
-      <td>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bio-degree" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5ZM6 11v6q6 5 12 0v-6m4-2v7"/></symbol>
+    <symbol id="bio-books" viewBox="0 0 24 24"><path d="M3 4h4v16H3zM10 4v16M14 5l4-1 4 15-4 1zM3 8h4"/></symbol>
+    <symbol id="bio-connect" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></symbol>
+    <symbol id="news-icon-paper" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8M8 15h8M8 18h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+    <symbol id="news-icon-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.104.769-.244.769-.542 0-.267-.01-.974-.015-1.912-3.13.68-3.791-1.509-3.791-1.509-.512-1.3-1.25-1.646-1.25-1.646-1.023-.7.077-.686.077-.686 1.13.08 1.724 1.16 1.724 1.16 1.006 1.723 2.64 1.225 3.282.936.102-.728.393-1.225.715-1.507-2.5-.285-5.13-1.25-5.13-5.561 0-1.228.44-2.233 1.16-3.02-.116-.285-.503-1.43.11-2.98 0 0 .945-.302 3.094 1.154A10.77 10.77 0 0 1 12 6.183c.956.005 1.918.129 2.818.378 2.148-1.456 3.091-1.154 3.091-1.154.614 1.55.228 2.695.112 2.98.722.787 1.159 1.792 1.159 3.02 0 4.322-2.633 5.273-5.142 5.552.404.348.764 1.034.764 2.084 0 1.505-.014 2.719-.014 3.088 0 .3.203.65.774.54A11.252 11.252 0 0 0 12 .75Z"></path></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="site-bar">
+      <a class="brand" href="#about">
+        <svg class="wordmark" viewBox="0 0 106 40" role="img" aria-label="Kong">
+          <g transform="translate(5 1) skewX(-7)" fill="currentColor" fill-rule="evenodd">
+            <path d="M0 0h8v12L18 0h10L15 14l12 16H17L9.5 19 8 21v9H0Z"/>
+            <path d="M37.5 7a12 11.8 0 1 0 0 23.6 12 11.8 0 1 0 0-23.6Zm0 6.3c6 0 6 11 0 11s-6-11 0-11Z"/>
+            <path d="M52 7.6h7.3v2.8C63.7 4.6 74 6 74 15.5V30h-7.6V17c0-5-6.8-4.6-6.8.6V30H52Z"/>
+            <path d="M93 7.6h7.4v20c0 11-12.6 14-22.8 8l2.9-5.4C87 34.1 93 33 93 27.1V26c-6 6.5-16.6 1.5-16.6-7.9S87 3.6 93 10Zm-4.6 5.7c-6 0-6 10 0 10s6-10 0-10Z"/>
+          </g>
+        </svg>
+        <span data-i18n="nav.name">Wenzheng Jiang</span>
+      </a>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a data-i18n="nav.about" href="#about" aria-current="location">About</a>
+        <a data-i18n="nav.news" href="#news">News</a>
+        <a data-i18n="nav.research-interests" href="#research-interests">Research</a>
+        <a data-i18n="nav.publications" href="#publications">Publications</a>
+        <a data-i18n="nav.education" href="#education">Education</a>
+        <a data-i18n="nav.service" href="#service">Service</a>
+        <a data-i18n="nav.awards" href="#awards">Awards</a>
+      </nav>
+      <button type="button" id="lang-toggle" lang="zh-CN" aria-label="切换到中文" hidden>中文</button>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Dark mode"><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg></button>
+      <button class="icon-button" id="nav-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+  <main id="about">
         <section class="profile-card" aria-labelledby="profile-name">
+          <svg class="circuit" aria-hidden="true" viewBox="0 0 270 120" fill="none" stroke="currentColor">
+            <defs>
+              <path id="trace" d="M270 38H174l-38 38H62"/>
+              <path id="return" d="M270 52h-88l-40 40H98"/>
+              <g id="wires">
+                <path d="M270 24H168l-36 36H97m173 6h-82l-25 25v12"/>
+                <use href="#trace"/><use href="#return"/>
+                <circle cx="163" cy="106" r="3"/><circle cx="94" cy="60" r="3"/>
+                <circle cx="59" cy="76" r="3"/><circle cx="95" cy="92" r="3"/>
+              </g>
+              <radialGradient id="sensor" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100">
+                <stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <use href="#wires" opacity=".27"/>
+            <use class="lit-wires" href="#wires" stroke="url(#sensor)" stroke-width="2"/>
+            <use class="signal" href="#trace"/><use class="signal" href="#return"/>
+          </svg>
           <header class="profile-header">
-            <!-- Chinese page temporarily disabled: restore this switch together with the commented language code below.
-            <div class="lang-switch" role="group" aria-label="Language / 语言">
-              <button class="lang-btn" id="langEn" type="button" aria-pressed="true">EN</button>
-              <button class="lang-btn" id="langCn" type="button" aria-pressed="false">CN</button>
-            </div>
-            -->
-            <p class="profile-kicker" data-i18n="kicker">About me</p>
             <h1 id="profile-name">
               <span>Wenzheng Jiang</span>
               <span class="profile-name-cn" lang="zh-CN">江文钲</span>
             </h1>
-            <div class="profile-role">
+            <div class="profile-role"><svg class="icon icon-terminal" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 7 7-7 7"/></svg>
               <span class="profile-role-summary" data-i18n="role.summary">Research interests: Trustworthy AI; LLM &amp; Agent.</span>
               <span class="profile-role-labels" aria-hidden="true">
                 <span data-i18n="role.label1">Trustworthy AI</span>
@@ -36,167 +84,185 @@
           </header>
           <div class="profile-copy">
             <p data-i18n="bio.p1">
-              <span aria-hidden="true">🎓</span> I am a Ph.D. student in the
-              <a href="https://baike.baidu.com/item/%E5%B9%B6%E8%A1%8C%E4%B8%8E%E5%88%86%E5%B8%83%E5%A4%84%E7%90%86%E5%9B%BD%E5%AE%B6%E9%87%8D%E7%82%B9%E5%AE%9E%E9%AA%8C%E5%AE%A4/3455087" target="_blank" rel="noreferrer">National Key Laboratory of Parallel and Distributed Processing</a>
-              within the College of Computer Science and Technology at
+              <svg class="icon" aria-hidden="true"><use href="#bio-degree"/></svg> I am a Ph.D. student in the College of Computer Science and Technology at
               <a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">National University of Defense Technology</a>,
-              advised by <a href="https://casad.cas.cn/ysxx2022/ysmd/xxjs/201911/t20191121_4724699.html" target="_blank" rel="noreferrer">Prof. Huaimin Wang</a>
-              and <a href="https://ieeexplore.ieee.org/author/37085894197" target="_blank" rel="noreferrer">Prof. Dawei Feng</a>.
+              advised by <a href="https://casad.cas.cn/ysxx2022/ysmd/xxjs/201911/t20191121_4724699.html" target="_blank" rel="noreferrer">Prof. Huaimin Wang</a>.
               I am also affiliated with the State Key Laboratory of Complex &amp; Critical Software Environment.
             </p>
             <p data-i18n="bio.p2">
-              <span aria-hidden="true">📚</span> Before beginning my Ph.D., I received my M.S. degree from <a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">National University of Defense Technology</a> in December 2025 (early graduation) under the supervision of
-              <a href="https://scholar.google.com/citations?user=vi-NaH0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">Prof. Ji Wang</a>
-              and <a href="https://scholar.google.com/citations?user=pxFgkBAAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">Prof. Xiaomin Zhu</a> at the <a href="https://d2.nudt.edu.cn/" target="_blank" rel="noreferrer">National Key Laboratory of Big Data and Decision</a>,
-              after earning my B.Eng. degree in Automation from <a href="https://en.csu.edu.cn/" target="_blank" rel="noreferrer">Central South University</a> in June 2023.
-            </p>
-            <p data-i18n="bio.p3">
-              <span aria-hidden="true">🔬</span> My research focuses on trustworthy AI, with particular interests in large language models, multimodal learning and autonomous agents. I also study robust and adaptive federated learning.
-            </p>
-            <p data-i18n="bio.p4">
-              <span aria-hidden="true">🤝</span> If you are interested in collaborating with me, always feel free to contact me.
+              <svg class="icon" aria-hidden="true"><use href="#bio-books"/></svg> Before beginning my Ph.D., I received my M.S. degree from <a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">National University of Defense Technology</a> in December 2025 (early graduation). My research at the <a href="https://d2.nudt.edu.cn/" target="_blank" rel="noreferrer">National Key Laboratory of Big Data and Decision</a> was supervised by <a href="https://scholar.google.com/citations?user=vi-NaH0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">Prof. Ji Wang</a>.
+              I previously earned my B.Eng. degree in Automation from <a href="https://en.csu.edu.cn/" target="_blank" rel="noreferrer">Central South University</a> in June 2023.
             </p>
           </div>
-          <aside class="profile-sidebar" aria-label="Portrait and contact links">
+          <aside class="profile-sidebar" aria-label="Portrait">
           <figure class="profile-photo">
-            <img src="images/profile-photo.webp" alt="Portrait of Wenzheng Jiang">
+            <img src="images/profile-photo.webp" width="640" height="755" alt="Portrait of Wenzheng Jiang">
             <figcaption><span class="profile-photo-title" data-i18n="photo.title">Ph.D. Student</span><span data-i18n="photo.sub">Computer Science &amp; Technology</span></figcaption>
           </figure>
+          </aside>
           <nav class="profile-contacts contact-links" aria-label="Contact and academic profiles">
             <details class="profile-email-menu">
-              <summary class="profile-email-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 6 9 7 9-7"></path></svg><span>Email</span><svg class="email-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg></summary>
+              <summary class="profile-email-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 6 9 7 9-7"></path></svg><span data-i18n="contact.email">Email</span><svg class="email-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg></summary>
               <div class="profile-email-options">
                 <div class="profile-email-entry"><span class="profile-email-label">Gmail</span><span class="profile-email-address">winzhengkong@gmail.com</span></div>
                 <div class="profile-email-entry"><span class="profile-email-label">NUDT</span><span class="profile-email-address">jiangwenzheng@nudt.edu.cn</span></div>
               </div>
             </details>
-            <a href="https://scholar.google.com/citations?user=YlR0fPwAAAAJ&amp;hl=en" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Z"></path><path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7"></path></svg>Google Scholar</a>
+            <a href="https://scholar.google.com/citations?user=YlR0fPwAAAAJ&amp;hl=en" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Z"></path><path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7"></path></svg><span data-i18n="contact.scholar">Google Scholar</span></a>
             <a href="https://github.com/WinzhengKong" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.104.769-.244.769-.542 0-.267-.01-.974-.015-1.912-3.13.68-3.791-1.509-3.791-1.509-.512-1.3-1.25-1.646-1.25-1.646-1.023-.7.077-.686.077-.686 1.13.08 1.724 1.16 1.724 1.16 1.006 1.723 2.64 1.225 3.282.936.102-.728.393-1.225.715-1.507-2.5-.285-5.13-1.25-5.13-5.561 0-1.228.44-2.233 1.16-3.02-.116-.285-.503-1.43.11-2.98 0 0 .945-.302 3.094 1.154A10.77 10.77 0 0 1 12 6.183c.956.005 1.918.129 2.818.378 2.148-1.456 3.091-1.154 3.091-1.154.614 1.55.228 2.695.112 2.98.722.787 1.159 1.792 1.159 3.02 0 4.322-2.633 5.273-5.142 5.552.404.348.764 1.034.764 2.084 0 1.505-.014 2.719-.014 3.088 0 .3.203.65.774.54A11.252 11.252 0 0 0 12 .75Z"></path></svg>GitHub</a>
           </nav>
-          </aside>
         </section>
 
         <section id="news" class="page-section content-section">
-          <heading data-i18n="heading.news"><span aria-hidden="true">📰</span> News</heading>
+          <h2><svg class="icon icon-news" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10M5.5 17A1.5 1.5 0 1 1 5.5 20a1.5 1.5 0 0 1 0-3Z"/></svg><span data-i18n="heading.news">News</span></h2>
           <ul class="news-list compact-news" id="newsList">
-            <li class="news-item"><span class="news-date-badge" data-i18n="news1.date">Aug. 2026</span><span class="news-text" data-i18n="news1.text"><a href="https://aclanthology.org/2026.findings-emnlp.1179/" target="_blank" rel="noreferrer"><strong>ReFrame</strong></a> was accepted to <strong>Findings of EMNLP 2026</strong>.</span></li>
-            <li class="news-item"><span class="news-date-badge" data-i18n="news2.date">Jun. 2026</span><span class="news-text" data-i18n="news2.text">A comprehensive <a href="https://openreview.net/forum?id=Mm1FmsJWD4" target="_blank" rel="noreferrer"><strong>survey of federated learning</strong></a> in open environments was released.</span></li>
+            <li class="news-item"><span class="news-date-badge" data-i18n="news11.date">Dec. 2026</span><span class="news-text" data-i18n="news11.text"><a href="#paper-mp-trace"><strong>MP-Trace</strong></a> was accepted to <strong>AAAI 2027</strong>.</span></li>
+            <li class="news-item"><span class="news-date-badge" data-i18n="news10.date">Nov. 2026</span><span class="news-text" data-i18n="news10.text"><a href="https://arxiv.org/abs/2611.26298" target="_blank" rel="noreferrer"><strong>DailySafe</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://arxiv.org/abs/2611.26298" target="_blank" rel="noreferrer" aria-label="DailySafe paper" title="DailySafe paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/XuankunRong/DailySafe" target="_blank" rel="noreferrer" aria-label="DailySafe GitHub" title="DailySafe GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a><a class="news-resource-icon" href="https://huggingface.co/datasets/XuankunRong/DailySafe" target="_blank" rel="noreferrer" aria-label="DailySafe Hugging Face dataset" title="DailySafe Hugging Face dataset"><img src="images/icon/huggingface.svg" alt="" aria-hidden="true"></a></span> was released.</span></li>
+            <li class="news-item"><span class="news-date-badge" data-i18n="news1.date">Aug. 2026</span><span class="news-text" data-i18n="news1.text"><a href="https://aclanthology.org/2026.findings-emnlp.1179/" target="_blank" rel="noreferrer"><strong>ReFrame</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://aclanthology.org/2026.findings-emnlp.1179/" target="_blank" rel="noreferrer" aria-label="ReFrame paper" title="ReFrame paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a></span> was accepted to <strong>Findings of EMNLP 2026</strong>.</span></li>
+            <li class="news-item"><span class="news-date-badge" data-i18n="news2.date">Jun. 2026</span><span class="news-text" data-i18n="news2.text">A comprehensive <a href="https://openreview.net/forum?id=Mm1FmsJWD4" target="_blank" rel="noreferrer"><strong>survey of federated learning</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://openreview.net/forum?id=Mm1FmsJWD4" target="_blank" rel="noreferrer" aria-label="Federated learning survey paper" title="Federated learning survey paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a></span> in open environments was released.</span></li>
             <li class="news-item"><span class="news-date-badge" data-i18n="news3.date">May 2026</span><span class="news-text" data-i18n="news3.text">Received the <strong>ICML 2026 Gold Reviewer Award</strong>.</span></li>
-            <li class="news-item"><span class="news-date-badge" data-i18n="news4.date">Mar. 2026</span><span class="news-text" data-i18n="news4.text">I began pursuing a Ph.D. in Computer Science and Technology at NUDT.</span></li>
-            <li class="news-item"><span class="news-date-badge" data-i18n="news5.date">Jan. 2026</span><span class="news-text" data-i18n="news5.text"><a href="https://openreview.net/forum?id=hit3hGBheP" target="_blank" rel="noreferrer"><strong>AutoEP</strong></a> was accepted to <strong>ICLR 2026</strong> as an <strong>Oral Presentation</strong>.</span></li>
-            <li class="news-item"><span class="news-date-badge" data-i18n="news6.date">Jan. 2026</span><span class="news-text" data-i18n="news6.text"><a href="https://doi.org/10.1145/3774904.3792117" target="_blank" rel="noreferrer"><strong>FKGE security</strong></a> was accepted to <strong>WWW 2026</strong> as an <strong>Oral Presentation</strong>.</span></li>
+            <li class="news-item"><span class="news-date-badge" data-i18n="news4.date">Mar. 2026</span><span class="news-text" data-i18n="news4.text">I began pursuing my Ph.D. in Computer Science and Technology at NUDT.</span></li>
+            <li class="news-item"><span class="news-date-badge" data-i18n="news5.date">Jan. 2026</span><span class="news-text" data-i18n="news5.text"><a href="https://openreview.net/forum?id=hit3hGBheP" target="_blank" rel="noreferrer"><strong>AutoEP</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://openreview.net/forum?id=hit3hGBheP" target="_blank" rel="noreferrer" aria-label="AutoEP paper" title="AutoEP paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/YiZheZhang12/AutoEP" target="_blank" rel="noreferrer" aria-label="AutoEP GitHub" title="AutoEP GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span> was accepted to <strong>ICLR 2026</strong> as an <strong>Oral Presentation</strong>.</span></li>
+            <li class="news-item"><span class="news-date-badge" data-i18n="news6.date">Jan. 2026</span><span class="news-text" data-i18n="news6.text"><a href="https://doi.org/10.1145/3774904.3792117" target="_blank" rel="noreferrer"><strong>FKGE security</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://doi.org/10.1145/3774904.3792117" target="_blank" rel="noreferrer" aria-label="FKGE security paper" title="FKGE security paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/WinzhengKong/FKGE-Security" target="_blank" rel="noreferrer" aria-label="FKGE security GitHub" title="FKGE security GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span> was accepted to <strong>WWW 2026</strong> as an <strong>Oral Presentation</strong>.</span></li>
             <li class="news-item"><span class="news-date-badge" data-i18n="news7.date">Dec. 2025</span><span class="news-text" data-i18n="news7.text">I received my M.S. degree in Artificial Intelligence from NUDT (early graduation).</span></li>
-            <li class="news-item"><span class="news-date-badge" data-i18n="news8.date">Nov. 2025</span><span class="news-text" data-i18n="news8.text"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer"><strong>PurMM</strong></a> and <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40891" target="_blank" rel="noreferrer"><strong>ToT</strong></a> were accepted to <strong>AAAI 2026</strong>, with <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer"><strong>PurMM</strong></a> selected for an <strong>Oral Presentation</strong>.</span></li>
-            <li class="news-item"><span class="news-date-badge" data-i18n="news9.date">Sep. 2025</span><span class="news-text" data-i18n="news9.text"><a href="https://papers.neurips.cc/paper_files/paper/2025/hash/481c70828a4ff20d31a646cc6cc95f3d-Abstract-Conference.html" target="_blank" rel="noreferrer"><strong>Gains</strong></a> was accepted to <strong>NeurIPS 2025</strong>.</span></li>
+            <li class="news-item"><span class="news-date-badge" data-i18n="news8.date">Nov. 2025</span><span class="news-text" data-i18n="news8.text"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer"><strong>PurMM</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer" aria-label="PurMM paper" title="PurMM paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/WinzhengKong/PurMM" target="_blank" rel="noreferrer" aria-label="PurMM GitHub" title="PurMM GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span> and <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40891" target="_blank" rel="noreferrer"><strong>ToT</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://ojs.aaai.org/index.php/AAAI/article/view/40891" target="_blank" rel="noreferrer" aria-label="ToT paper" title="ToT paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/XuankunRong/ToT" target="_blank" rel="noreferrer" aria-label="ToT GitHub" title="ToT GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span> were accepted to <strong>AAAI 2026</strong>, with <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer"><strong>PurMM</strong></a> selected for an <strong>Oral Presentation</strong>.</span></li>
+            <li class="news-item"><span class="news-date-badge" data-i18n="news9.date">Sep. 2025</span><span class="news-text" data-i18n="news9.text"><a href="https://papers.neurips.cc/paper_files/paper/2025/hash/481c70828a4ff20d31a646cc6cc95f3d-Abstract-Conference.html" target="_blank" rel="noreferrer"><strong>Gains</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://papers.neurips.cc/paper_files/paper/2025/hash/481c70828a4ff20d31a646cc6cc95f3d-Abstract-Conference.html" target="_blank" rel="noreferrer" aria-label="Gains paper" title="Gains paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/Zhong-Zhengyi/Gains" target="_blank" rel="noreferrer" aria-label="Gains GitHub" title="Gains GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span> was accepted to <strong>NeurIPS 2025</strong>.</span></li>
           </ul>
           <button class="news-toggle" id="newsToggle" type="button" aria-controls="newsList" aria-expanded="false">More &darr;</button>
         </section>
 
+        <section id="research-interests" class="page-section content-section research-section" aria-labelledby="research-heading">
+          <h2 id="research-heading"><svg class="icon icon-research" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 8-4 8 4-8 5-8-5Zm0 10 8-5 8 5-8 4-8-4Z"/><g fill="var(--surface)"><circle cx="4" cy="7" r="2"/><circle cx="4" cy="17" r="2"/><circle cx="12" cy="3" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="21" r="2"/><circle cx="20" cy="7" r="2"/><circle cx="20" cy="17" r="2"/></g></svg><span data-i18n="heading.research">Research Interests</span></h2>
+          <a class="atlas-link" href="research-atlas.html"><span data-i18n="atlas.link">Research Atlas</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <p class="research-intro" data-i18n="bio.p3">My research focuses on trustworthy AI, with particular interests in large language models, multimodal learning and autonomous agents. I also study robust and adaptive federated learning.</p>
+          <div class="research-grid">
+            <div class="research-area">
+              <h3 data-i18n="research.safety.title">Trustworthy LLMs &amp; Agents</h3>
+              <ul class="research-topics">
+                <li><span data-i18n="topic.alignment">Multimodal safety alignment (</span><a href="https://aclanthology.org/2026.findings-emnlp.1179/" target="_blank" rel="noreferrer">ReFrame</a><span data-i18n="close">)</span></li>
+                <li><span data-i18n="topic.defense">Backdoor defense (</span><a href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer">PurMM</a><span data-i18n="separator">, </span><a href="https://ojs.aaai.org/index.php/AAAI/article/view/40891" target="_blank" rel="noreferrer">ToT</a><span data-i18n="close">)</span></li>
+                <li><span data-i18n="topic.evaluation">Safety evaluation (</span><a href="https://arxiv.org/abs/2611.26298" target="_blank" rel="noreferrer">DailySafe</a><span data-i18n="close">)</span></li>
+                <li><span data-i18n="topic.agents">LLM collaboration and multi-agent reliability (</span><a href="https://openreview.net/forum?id=hit3hGBheP" target="_blank" rel="noreferrer">AutoEP</a><span data-i18n="separator">, </span><a href="#paper-mp-trace" id="research-mp-trace">MP-Trace</a><span data-i18n="close">)</span></li>
+              </ul>
+            </div>
+            <div class="research-area">
+              <h3 data-i18n="research.fl.title">Federated Learning</h3>
+              <ul class="research-topics">
+                <li><span data-i18n="topic.security">Federated security (</span><a href="https://doi.org/10.1145/3774904.3792117" target="_blank" rel="noreferrer" data-i18n="link.fkge">FKGE Security</a><span data-i18n="close">)</span></li>
+                <li><span data-i18n="topic.adaptation">Domain adaptation (</span><a href="https://papers.neurips.cc/paper_files/paper/2025/hash/481c70828a4ff20d31a646cc6cc95f3d-Abstract-Conference.html" target="_blank" rel="noreferrer">Gains</a><span data-i18n="close">)</span></li>
+                <li><span data-i18n="topic.open">Open-environment learning (</span><a href="https://openreview.net/forum?id=Mm1FmsJWD4" target="_blank" rel="noreferrer" data-i18n="link.survey">Survey</a><span data-i18n="close">)</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="research-invitation" data-i18n="bio.p4"><svg class="icon" aria-hidden="true"><use href="#bio-connect"/></svg> If you are interested in collaborating with me, always feel free to contact me.</p>
+        </section>
+
         <section id="publications" class="page-section content-section">
-          <heading data-i18n="heading.pub">Publications</heading>
-          <p data-i18n="pub.legend"><sup>†</sup> Equal contribution. <sup>*</sup> Corresponding author.</p>
+          <h2><svg class="icon icon-pub" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l5 5v11H8zM16 2v5h5M3 6v16h14m-6-12h7m-7 4h5"/></svg><span data-i18n="heading.pub">Publications</span></h2>
+          <p data-i18n="pub.legend"><sup>†</sup> Equal contribution.</p>
           <div class="tag-filter" id="tagFilter">
-            <button class="tag-btn active" type="button" data-tag="all"><span data-i18n="tag.all">All</span></button>
-            <button class="tag-btn" type="button" data-tag="llm-agent"><span data-i18n="tag.llm">LLM&amp;Agent</span></button>
-            <button class="tag-btn" type="button" data-tag="federated"><span data-i18n="tag.fl">FL</span></button>
-            <button class="tag-btn" type="button" data-tag="ai-safety"><span data-i18n="tag.safety">AI Safety</span></button>
+            <button aria-pressed="true" class="tag-btn active" type="button" data-tag="all"><span data-i18n="tag.all">All</span></button>
+            <button aria-pressed="false" class="tag-btn" type="button" data-tag="llm-agent"><span data-i18n="tag.llm">LLM&amp;Agent</span></button>
+            <button aria-pressed="false" class="tag-btn" type="button" data-tag="federated"><span data-i18n="tag.fl">FL</span></button>
+            <button aria-pressed="false" class="tag-btn" type="button" data-tag="ai-safety"><span data-i18n="tag.safety">AI Safety</span></button>
           </div>
 
-          <table class="publications-table" id="publicationTable" style="width:100%;border:0;border-spacing:0 22px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr class="publication-row featured-paper" data-tags="federated,ai-safety">
+          <table class="publications-table" id="publicationTable"><tbody>
+            <tr id="paper-fkge" class="publication-row featured-paper" data-tags="federated,ai-safety">
               <td class="paper-image-cell"><a class="paper-figure-link" href="images/papers/fkge-framework.webp" target="_blank" rel="noreferrer" title="Open the full FKGE framework figure"><img class="paper-figure" src="images/papers/fkge-framework.webp" alt="Framework of the FKGE poisoning attacks and learning-based defense"></a></td>
               <td class="paper-info-cell">
                 <a href="https://doi.org/10.1145/3774904.3792117" target="_blank" rel="noreferrer"><papertitle>Unveiling and Mitigating Untargeted Poisoning Attacks on Federated Knowledge Graph Embedding</papertitle></a><br>
-                <strong>Wenzheng Jiang</strong>, Ke Liang<sup>*</sup>, Wenke Huang, Xiongtao Zhang, Zhenxing Xu, Guancheng Wan, Cheston Tan, Flint Xiaofeng Fan, Ji Wang<sup>*</sup><br>
-                <span class="oral"><em><strong>WWW 2026 (Oral)</strong></em></span><br>
-                <a href="https://doi.org/10.1145/3774904.3792117" target="_blank" rel="noreferrer"><span data-i18n="link.paper">Paper</span></a> /
-                <a href="https://github.com/WinzhengKong/FKGE-Security" target="_blank" rel="noreferrer"><span data-i18n="link.code">Code</span></a>
+                <strong>Wenzheng Jiang</strong>, Ke Liang, Wenke Huang, Xiongtao Zhang, Zhenxing Xu, Guancheng Wan, Cheston Tan, Flint Xiaofeng Fan, Ji Wang<br>
+                <span class="oral"><em><strong>WWW 2026<span data-i18n="pub.oral"> (Oral)</span></strong></em></span><br>
+                <span class="publication-resources"><a class="news-resource-icon" href="https://doi.org/10.1145/3774904.3792117" target="_blank" rel="noreferrer" aria-label="FKGE Security paper" title="FKGE Security paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/WinzhengKong/FKGE-Security" target="_blank" rel="noreferrer" aria-label="FKGE Security GitHub" title="FKGE Security GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span>
                 <p data-i18n="pub1.desc">A systematic attack-and-defense study of untargeted poisoning in federated knowledge graph embedding.</p>
               </td>
             </tr>
-            <tr class="publication-row featured-paper" data-tags="llm-agent,ai-safety">
+            <tr id="paper-purmm" class="publication-row featured-paper" data-tags="llm-agent,ai-safety">
               <td class="paper-image-cell"><a class="paper-figure-link" href="images/papers/purmm-framework.webp" target="_blank" rel="noreferrer" title="Open the full PurMM framework figure"><img class="paper-figure" src="images/papers/purmm-framework.webp" alt="Architecture of PurMM"></a></td>
               <td class="paper-info-cell">
                 <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer"><papertitle>PurMM: Attention-Guided Test-Time Backdoor Purification in Multimodal Large Language Models</papertitle></a><br>
-                <strong>Wenzheng Jiang<sup>†</sup></strong>, Ke Liang<sup>†</sup>, Xuankun Rong<sup>†</sup>, Jingxuan Zhou, Zhengyi Zhong, Guancheng Wan, Ji Wang<sup>*</sup><br>
-                <span class="oral"><em><strong>AAAI 2026 (Oral)</strong></em></span><br>
-                <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer"><span data-i18n="link.paper">Paper</span></a> /
-                <a href="https://github.com/WinzhengKong/PurMM" target="_blank" rel="noreferrer"><span data-i18n="link.code">Code</span></a>
+                <strong>Wenzheng Jiang<sup>†</sup></strong>, Ke Liang<sup>†</sup>, Xuankun Rong<sup>†</sup>, Jingxuan Zhou, Zhengyi Zhong, Guancheng Wan, Ji Wang<br>
+                <span class="oral"><em><strong>AAAI 2026<span data-i18n="pub.oral"> (Oral)</span></strong></em></span><br>
+                <span class="publication-resources"><a class="news-resource-icon" href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer" aria-label="PurMM paper" title="PurMM paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/WinzhengKong/PurMM" target="_blank" rel="noreferrer" aria-label="PurMM GitHub" title="PurMM GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span>
                 <p data-i18n="pub2.desc">An attention-guided test-time defense that purifies suspicious visual tokens without retraining.</p>
               </td>
             </tr>
-            <tr class="publication-row featured-paper" data-tags="llm-agent,ai-safety">
+            <tr id="paper-reframe" class="publication-row featured-paper" data-tags="llm-agent,ai-safety">
               <td class="paper-image-cell"><a class="paper-figure-link" href="images/papers/reframe-framework.webp" target="_blank" rel="noreferrer" title="Open the full ReFrame framework figure"><img class="paper-figure" src="images/papers/reframe-framework.webp" alt="Overall pipeline of ReFrame"></a></td>
               <td class="paper-info-cell">
                 <a href="https://aclanthology.org/2026.findings-emnlp.1179/" target="_blank" rel="noreferrer"><papertitle>ReFrame: Evidence-Guided Test-Time Safety Alignment in Multimodal Large Language Models</papertitle></a><br>
-                <strong>Wenzheng Jiang</strong>, Xuankun Rong, Yuanzhao Zhai, Dawei Feng<sup>*</sup>, Huaimin Wang<br>
+                <strong>Wenzheng Jiang</strong>, Xuankun Rong, Yuanzhao Zhai, Dawei Feng, Huaimin Wang<br>
                 <em><strong>EMNLP 2026 Findings</strong></em><br>
-                <a href="https://aclanthology.org/2026.findings-emnlp.1179/" target="_blank" rel="noreferrer"><span data-i18n="link.paper">Paper</span></a>
+                <span class="publication-resources"><a class="news-resource-icon" href="https://aclanthology.org/2026.findings-emnlp.1179/" target="_blank" rel="noreferrer" aria-label="ReFrame paper" title="ReFrame paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a></span>
                 <p data-i18n="pub3.desc">A training-free input-reframing framework for multimodal safety alignment at inference time.</p>
               </td>
             </tr>
-            <tr class="publication-row" data-tags="federated">
+            <tr id="paper-mp-trace" class="publication-row" data-tags="llm-agent">
+              <td class="paper-image-cell"><a class="paper-figure-link" href="images/papers/mp-trace-framework.webp" target="_blank" rel="noreferrer" title="Open the full MP-Trace framework figure"><img class="paper-figure" src="images/papers/mp-trace-framework.webp" alt="Architecture of the MP-Trace failure attribution framework" loading="lazy"></a></td>
+              <td class="paper-info-cell">
+                <papertitle>MP-Trace: Lightweight Multi-Perspective Failure Attribution for LLM-Based Multi-Agent Systems</papertitle><br>
+                Xuanhe Yu<sup>†</sup>, <strong>Wenzheng Jiang<sup>†</sup></strong>, Weidong Bao, Zhengyi Zhong, Xiongtao Zhang, Ji Wang<br>
+                <em><strong>AAAI 2027</strong></em><br>
+                <p data-i18n="pub10.desc">A lightweight graph-based framework for multi-perspective failure attribution in LLM-based multi-agent systems.</p>
+              </td>
+            </tr>
+            <tr id="paper-gains" class="publication-row" data-tags="federated">
               <td class="paper-image-cell"><a class="paper-figure-link" href="images/papers/gains-framework.webp" target="_blank" rel="noreferrer" title="Open the full Gains framework figure"><img class="paper-figure" src="images/papers/gains-framework.webp" alt="Knowledge discovery and adaptation framework of Gains"></a></td>
               <td class="paper-info-cell">
                 <a href="https://papers.neurips.cc/paper_files/paper/2025/hash/481c70828a4ff20d31a646cc6cc95f3d-Abstract-Conference.html" target="_blank" rel="noreferrer"><papertitle>Gains: Fine-grained Federated Domain Adaptation in Open Set</papertitle></a><br>
-                Zhengyi Zhong<sup>†</sup>, <strong>Wenzheng Jiang<sup>†</sup></strong>, Weidong Bao, Ji Wang<sup>*</sup>, Cheems Wang, Guanbo Wang, Yongheng Deng, Ju Ren<br>
+                Zhengyi Zhong<sup>†</sup>, <strong>Wenzheng Jiang<sup>†</sup></strong>, Weidong Bao, Ji Wang, Cheems Wang, Guanbo Wang, Yongheng Deng, Ju Ren<br>
                 <em><strong>NeurIPS 2025</strong></em><br>
-                <a href="https://papers.neurips.cc/paper_files/paper/2025/hash/481c70828a4ff20d31a646cc6cc95f3d-Abstract-Conference.html" target="_blank" rel="noreferrer"><span data-i18n="link.paper">Paper</span></a> /
-                <a href="https://github.com/Zhong-Zhengyi/Gains" target="_blank" rel="noreferrer"><span data-i18n="link.code">Code</span></a>
+                <span class="publication-resources"><a class="news-resource-icon" href="https://papers.neurips.cc/paper_files/paper/2025/hash/481c70828a4ff20d31a646cc6cc95f3d-Abstract-Conference.html" target="_blank" rel="noreferrer" aria-label="Gains paper" title="Gains paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/Zhong-Zhengyi/Gains" target="_blank" rel="noreferrer" aria-label="Gains GitHub" title="Gains GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span>
                 <p data-i18n="pub7.desc">Fine-grained discovery and rapid adaptation of new knowledge in open-set federated learning.</p>
               </td>
             </tr>
-            <tr class="publication-row" data-tags="federated">
+            <tr id="paper-fedhpd" class="publication-row" data-tags="federated">
               <td class="paper-image-cell"><a class="paper-figure-link" href="images/papers/fedhpd-framework.png" target="_blank" rel="noreferrer" title="Open the full FedHPD framework figure"><img class="paper-figure" src="images/papers/fedhpd-framework.png" alt="Illustration of FedHPD"></a></td>
               <td class="paper-info-cell">
                 <a href="https://arxiv.org/abs/2502.00870" target="_blank" rel="noreferrer"><papertitle>FedHPD: Heterogeneous Federated Reinforcement Learning via Policy Distillation</papertitle></a><br>
                 <strong>Wenzheng Jiang</strong>, Ji Wang, Xiongtao Zhang, Weidong Bao, Cheston Tan, Flint Xiaofeng Fan<br>
                 <em><strong>AAMAS 2025</strong></em><br>
-                <a href="https://arxiv.org/abs/2502.00870" target="_blank" rel="noreferrer"><span data-i18n="link.paper">Paper</span></a> /
-                <a href="https://github.com/WinzhengKong/FedHPD" target="_blank" rel="noreferrer"><span data-i18n="link.code">Code</span></a>
+                <span class="publication-resources"><a class="news-resource-icon" href="https://arxiv.org/abs/2502.00870" target="_blank" rel="noreferrer" aria-label="FedHPD paper" title="FedHPD paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/WinzhengKong/FedHPD" target="_blank" rel="noreferrer" aria-label="FedHPD GitHub" title="FedHPD GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span>
                 <p data-i18n="pub8.desc">Policy distillation enables knowledge sharing among heterogeneous agents in federated reinforcement learning.</p>
               </td>
             </tr>
-            <tr class="publication-row" data-tags="llm-agent,ai-safety">
+            <tr id="paper-dailysafe" class="publication-row" data-tags="llm-agent,ai-safety">
               <td class="paper-image-cell"><a class="paper-figure-link" href="images/papers/dailysafe-construction.webp" target="_blank" rel="noreferrer" title="Open the full DailySafe construction figure"><img class="paper-figure" src="images/papers/dailysafe-construction.webp" alt="Construction pipeline of the DailySafe benchmark" loading="lazy"></a></td>
               <td class="paper-info-cell">
                 <a href="https://arxiv.org/abs/2611.26298" target="_blank" rel="noreferrer"><papertitle>DailySafe: Benchmarking Dynamic Safety Awareness in Everyday Multi-Turn Multimodal Interactions</papertitle></a><br>
                 Xuankun Rong, Xinhao Deng, <strong>Wenzheng Jiang</strong>, Ziheng Peng, Siyuan Liang, Wenke Huang, Pablo Arbelaez, Mang Ye<br>
                 <em><strong>arXiv 2026</strong></em><br>
-                <a href="https://arxiv.org/abs/2611.26298" target="_blank" rel="noreferrer"><span data-i18n="link.paper">Paper</span></a> /
-                <a href="https://github.com/XuankunRong/DailySafe" target="_blank" rel="noreferrer"><span data-i18n="link.code">Code</span></a> /
-                <a href="https://dailysafe-bench.github.io/" target="_blank" rel="noreferrer">Project</a>
+                <span class="publication-resources"><a class="news-resource-icon" href="https://arxiv.org/abs/2611.26298" target="_blank" rel="noreferrer" aria-label="DailySafe paper" title="DailySafe paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/XuankunRong/DailySafe" target="_blank" rel="noreferrer" aria-label="DailySafe GitHub" title="DailySafe GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a><a class="news-resource-icon" href="https://huggingface.co/datasets/XuankunRong/DailySafe" target="_blank" rel="noreferrer" aria-label="DailySafe Hugging Face dataset" title="DailySafe Hugging Face dataset"><img src="images/icon/huggingface.svg" alt="" aria-hidden="true"></a><a class="publication-resource-text" href="https://dailysafe-bench.github.io/" target="_blank" rel="noreferrer" data-i18n="link.project">Project</a></span>
                 <p data-i18n="pub9.desc">A benchmark for dynamic safety awareness in everyday multi-turn multimodal interactions.</p>
               </td>
             </tr>
-            <tr class="publication-row" data-tags="federated">
+            <tr id="paper-survey" data-atlas-name="FL Survey" class="publication-row" data-tags="federated">
               <td class="paper-image-cell"><a class="paper-figure-link" href="images/papers/federated-model-evolution-survey-framework.svg" target="_blank" rel="noreferrer" title="Open the full federated model evolution framework figure"><img class="paper-figure" src="images/papers/federated-model-evolution-survey-framework.svg" alt="Interdependencies among federated model evolution problems"></a></td>
               <td class="paper-info-cell">
                 <a href="https://openreview.net/forum?id=Mm1FmsJWD4" target="_blank" rel="noreferrer"><papertitle>Federated Model Evolution in Open Environments: A Comprehensive Survey of Domain Adaptation, Continual Learning, and Unlearning</papertitle></a><br>
-                Ji Wang<sup>*†</sup>, Zhengyi Zhong<sup>†</sup>, Jingxuan Zhou, Jiahui Ling, Jingyi Leng, <strong>Wenzheng Jiang</strong>, Weidong Bao, Hao Peng, Xiang Zhao, Yongxin Tong, Ling Liu<br>
-                <a href="https://openreview.net/forum?id=Mm1FmsJWD4" target="_blank" rel="noreferrer"><span data-i18n="link.paper">Paper</span></a> /
-                <a href="papers/Federated-Model-Evolution-in-Open-Environments-A-Comprehensive-Survey-of-Domain-Adaptation-Continual-Learning-and-Unlearning.pdf" target="_blank" rel="noreferrer"><span data-i18n="link.pdf">Latest PDF</span></a>
+                Ji Wang<sup>†</sup>, Zhengyi Zhong<sup>†</sup>, Jingxuan Zhou, Jiahui Ling, Jingyi Leng, <strong>Wenzheng Jiang</strong>, Weidong Bao, Hao Peng, Xiang Zhao, Yongxin Tong, Ling Liu<br>
+                <span class="publication-resources"><a class="news-resource-icon" href="https://openreview.net/forum?id=Mm1FmsJWD4" target="_blank" rel="noreferrer" aria-label="Federated Model Evolution Survey paper" title="Federated Model Evolution Survey paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="publication-resource-text" href="papers/Federated-Model-Evolution-in-Open-Environments-A-Comprehensive-Survey-of-Domain-Adaptation-Continual-Learning-and-Unlearning.pdf" target="_blank" rel="noreferrer"><span data-i18n="link.pdf">Latest PDF</span></a></span>
                 <p data-i18n="pub4.desc">A comprehensive survey of federated domain adaptation, continual learning, and unlearning for model evolution in open environments.</p>
               </td>
             </tr>
-            <tr class="publication-row" data-tags="llm-agent">
+            <tr id="paper-autoep" class="publication-row" data-tags="llm-agent">
               <td class="paper-image-cell"><a class="paper-figure-link" href="images/papers/autoep-framework.webp" target="_blank" rel="noreferrer" title="Open the full AutoEP framework figure"><img class="paper-figure" src="images/papers/autoep-framework.webp" alt="AutoEP framework"></a></td>
               <td class="paper-info-cell">
                 <a href="https://openreview.net/forum?id=hit3hGBheP" target="_blank" rel="noreferrer"><papertitle>AutoEP: LLMs-Driven Automation of Hyperparameter Evolution for Metaheuristic Algorithms</papertitle></a><br>
-                Zhenxing Xu<sup>†</sup>, Yizhe Zhang<sup>†</sup>, Weidong Bao, Hao Wang, Ming Chen, Haoran Ye, <strong>Wenzheng Jiang</strong>, Hui Yan, Ji Wang<sup>*</sup><br>
-                <span class="oral"><em><strong>ICLR 2026 (Oral)</strong></em></span><br>
-                <a href="https://openreview.net/forum?id=hit3hGBheP" target="_blank" rel="noreferrer"><span data-i18n="link.paper">Paper</span></a> /
-                <a href="https://github.com/YiZheZhang12/AutoEP" target="_blank" rel="noreferrer"><span data-i18n="link.code">Code</span></a>
+                Zhenxing Xu<sup>†</sup>, Yizhe Zhang<sup>†</sup>, Weidong Bao, Hao Wang, Ming Chen, Haoran Ye, <strong>Wenzheng Jiang</strong>, Hui Yan, Ji Wang<br>
+                <span class="oral"><em><strong>ICLR 2026<span data-i18n="pub.oral"> (Oral)</span></strong></em></span><br>
+                <span class="publication-resources"><a class="news-resource-icon" href="https://openreview.net/forum?id=hit3hGBheP" target="_blank" rel="noreferrer" aria-label="AutoEP paper" title="AutoEP paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/YiZheZhang12/AutoEP" target="_blank" rel="noreferrer" aria-label="AutoEP GitHub" title="AutoEP GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span>
                 <p data-i18n="pub5.desc">Online landscape analysis and multi-LLM reasoning automate hyperparameter control.</p>
               </td>
             </tr>
-            <tr class="publication-row" data-tags="llm-agent,ai-safety">
+            <tr id="paper-tot" class="publication-row" data-tags="llm-agent,ai-safety">
               <td class="paper-image-cell"><a class="paper-figure-link" href="images/papers/tot-framework.webp" target="_blank" rel="noreferrer" title="Open the full ToT framework figure"><img class="paper-figure" src="images/papers/tot-framework.webp" alt="Overview of the ToT detection framework"></a></td>
               <td class="paper-info-cell">
                 <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40891" target="_blank" rel="noreferrer"><papertitle>ToT: Probing Semantic Insensitivity for Inference-Time Backdoor Defense in Multimodal Large Language Model</papertitle></a><br>
-                Xuankun Rong, Wenke Huang, <strong>Wenzheng Jiang</strong>, Yiming Li, Wenxuan Wang, Mang Ye<sup>*</sup><br>
+                Xuankun Rong, Wenke Huang, <strong>Wenzheng Jiang</strong>, Yiming Li, Wenxuan Wang, Mang Ye<br>
                 <em><strong>AAAI 2026</strong></em><br>
-                <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40891" target="_blank" rel="noreferrer"><span data-i18n="link.paper">Paper</span></a>
+                <span class="publication-resources"><a class="news-resource-icon" href="https://ojs.aaai.org/index.php/AAAI/article/view/40891" target="_blank" rel="noreferrer" aria-label="ToT paper" title="ToT paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/XuankunRong/ToT" target="_blank" rel="noreferrer" aria-label="ToT GitHub" title="ToT GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span>
                 <p data-i18n="pub6.desc">A black-box inference-time defense based on semantic perturbations and confidence drift.</p>
               </td>
             </tr>
@@ -205,47 +271,46 @@
         </section>
 
         <section id="education" class="page-section content-section">
-          <heading data-i18n="heading.edu">Education</heading>
+          <h2><svg class="icon icon-edu" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9 12 4l10 5-10 5ZM6 11v6q6 5 12 0v-6m4-2v7"/></svg><span data-i18n="heading.edu">Education</span></h2>
           <table class="education-table" style="width:100%;border:0;border-spacing:0;border-collapse:separate;"><tbody>
-            <tr><td class="degree-cell"><div class="degree-with-logo"><i class="education-logo nudt-logo" role="img" aria-label="National University of Defense Technology logo"></i><span data-i18n="edu1.degree">Ph.D.</span></div></td><td data-i18n="edu1.td"><strong>National University of Defense Technology</strong><br>College of Computer Science and Technology<div class="education-affiliation"><strong>State Key Laboratory of Complex &amp; Critical Software Environment</strong></div>Advisors: <a href="https://casad.cas.cn/ysxx2022/ysmd/xxts/201911/t20191121_4724699.html" target="_blank" rel="noreferrer">Prof. Huaimin Wang</a> and <a href="https://ieeexplore.ieee.org/author/37085894197" target="_blank" rel="noreferrer">Prof. Dawei Feng</a></td><td class="date-cell" data-i18n="edu1.date">Mar. 2026 - Present</td></tr>
-            <tr><td class="degree-cell"><div class="degree-with-logo"><i class="education-logo nudt-logo" role="img" aria-label="National University of Defense Technology logo"></i><span data-i18n="edu2.degree">M.S.</span></div></td><td data-i18n="edu2.td"><strong>National University of Defense Technology</strong><br>National Key Laboratory of Big Data and Decision<br>Advisors: <a href="https://scholar.google.com/citations?user=vi-NaH0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">Prof. Ji Wang</a> and <a href="https://scholar.google.com/citations?user=pxFgkBAAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">Prof. Xiaomin Zhu</a></td><td class="date-cell" data-i18n="edu2.date">Sep. 2023 - Dec. 2025<br><strong>Early graduation</strong></td></tr>
+            <tr><td class="degree-cell"><div class="education-affiliation-logos"><div class="degree-with-logo"><i class="education-logo nudt-logo" role="img" aria-label="National University of Defense Technology logo"></i><span data-i18n="edu1.degree">Ph.D.</span></div><div class="education-wordmark"><img src="images/education/complex-critical-software.svg" alt="" width="48" height="48"><div lang="zh-CN">复杂关键软件环境<br>全国重点实验室</div></div></div></td><td data-i18n="edu1.td"><strong>National University of Defense Technology</strong><br>College of Computer Science and Technology<div class="education-affiliation"><strong>State Key Laboratory of Complex &amp; Critical Software Environment</strong></div>Advisor: <a href="https://casad.cas.cn/ysxx2022/ysmd/xxts/201911/t20191121_4724699.html" target="_blank" rel="noreferrer">Prof. Huaimin Wang</a></td><td class="date-cell" data-i18n="edu1.date">Mar. 2026 - Present</td></tr>
+            <tr><td class="degree-cell"><div class="education-affiliation-logos"><div class="degree-with-logo"><i class="education-logo nudt-logo" role="img" aria-label="National University of Defense Technology logo"></i><span data-i18n="edu2.degree">M.S.</span></div><div class="education-wordmark"><i class="big-data-logo" role="img" aria-label="National Key Laboratory of Big Data and Decision logo"></i><div lang="zh-CN">大数据与决策<br>国家级重点实验室</div></div></div></td><td data-i18n="edu2.td"><strong>National University of Defense Technology</strong><br>National Key Laboratory of Big Data and Decision<br>Advisor: <a href="https://scholar.google.com/citations?user=vi-NaH0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">Prof. Ji Wang</a></td><td class="date-cell" data-i18n="edu2.date">Sep. 2023 - Dec. 2025<br><strong>Early graduation</strong></td></tr>
             <tr><td class="degree-cell"><div class="degree-with-logo"><img class="education-logo" src="images/education/csu.png" alt="Central South University logo" width="64" height="64"><span data-i18n="edu3.degree">B.Eng.</span></div></td><td data-i18n="edu3.td"><strong>Central South University</strong><br>School of Automation</td><td class="date-cell" data-i18n="edu3.date">Sep. 2019 - Jun. 2023</td></tr>
           </tbody></table>
         </section>
 
         <section id="service" class="page-section content-section">
-          <heading data-i18n="heading.service">Academic Service</heading>
+          <h2><svg class="icon icon-service" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="9" y="2" width="6" height="5" rx="1" fill="var(--surface)"/><path d="m8 14 3 3 5-6"/></svg><span data-i18n="heading.service">Academic Service</span></h2>
           <ul class="review-list service-list">
-            <li data-i18n="service.conf"><strong>Conferences:</strong> NeurIPS 2026 · ICML 2026 · CVPR 2027 · AAAI (2026, 2027) · WWW 2026 · AAMAS 2027</li>
+            <li data-i18n="service.conf"><strong>Conferences:</strong> NeurIPS 2026 · ICML (2026, 2027) · CVPR 2027 · AAAI (2026, 2027) · IJCAI 2027 · WWW (2026, 2027) · AAMAS 2027</li>
             <li data-i18n="service.journal"><strong>Journals:</strong> IEEE TDSC · IEEE TKDE · IEEE TNNLS · IEEE TCYB · TMLR · IEEE TCE</li>
           </ul>
         </section>
 
         <section id="awards" class="page-section content-section awards-section">
-          <heading data-i18n="heading.awards">Awards and Honors</heading>
+          <h2><svg class="icon icon-awards" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0ZM7 6H3q0 6 5 6m9-6h4q0 6-5 6m-4 3v5m-4 0h8"/></svg><span data-i18n="heading.awards">Awards and Honors</span></h2>
           <ul class="award-list">
-            <li><span data-i18n="award1">China National Scholarship</span><time data-i18n="award1.date">Nov. 2025</time></li>
-            <li><span data-i18n="award2">Outstanding Student, National University of Defense Technology</span><time data-i18n="award2.date">Nov. 2025</time></li>
+            <li><span data-i18n="award5">Outstanding Student, College of Computer Science and Technology, National University of Defense Technology</span><time data-i18n="award5.date">Nov. 2026</time></li>
+            <li><strong data-i18n="award1">China National Scholarship</strong><time data-i18n="award1.date">Nov. 2025</time></li>
+            <li><strong data-i18n="award2">Outstanding Student, National University of Defense Technology</strong><time data-i18n="award2.date">Nov. 2025</time></li>
             <li><span data-i18n="award3">National Defense Science &amp; Technology Innovation Scholarship</span><time data-i18n="award3.date">Jan. 2025</time></li>
-            <li><span data-i18n="award4">First Prize (Top 1.19%), “HUAWEI Cup” 21st China Post-Graduate Mathematical Contest in Modeling</span><time data-i18n="award4.date">Dec. 2024</time></li>
+            <li><strong data-i18n="award4">First Prize (Top 1.19%), “HUAWEI Cup” 21st China Post-Graduate Mathematical Contest in Modeling</strong><time data-i18n="award4.date">Dec. 2024</time></li>
           </ul>
         </section>
-      </td>
-    </tr>
-  </tbody></table>
+  </main>
 
   <section class="mountain-footer" aria-label="Footer landscape">
     <div class="mountain-stage">
       <picture>
         <source type="image/webp" srcset="images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w" sizes="(max-width: 680px) calc(100vw - 30px), (max-width: 1120px) calc(100vw - 56px), 1064px">
-        <img class="mountain-img" src="images/experience/background.jpeg" alt="Snowy mountain landscape" loading="lazy" decoding="async" fetchpriority="low">
+        <img class="mountain-img" src="images/experience/background.jpeg" alt="" loading="lazy" decoding="async" fetchpriority="low">
       </picture>
       <div class="mountain-fallback" style="display:none;"></div>
       <div class="mountain-content">
         <h2 data-i18n="footer.h2">Keep Exploring</h2>
         <p class="mountain-sub" data-i18n="footer.sub">Surpass predecessors, surpass yourself, surpass rivals.</p>
         <a href="mailto:jiangwenzheng@nudt.edu.cn" class="mountain-cta"><span data-i18n="footer.cta">Get in Touch</span></a>
-        <p class="mountain-footnote"><span>Wenzheng Jiang</span><span class="mountain-updated" data-i18n="footer.updated">Last updated: September 2026.</span><span id="busuanzi_container_site_uv" style="display:none;"><span aria-hidden="true">👀</span> <span data-i18n="footer.visitors">Visitors:</span> <span id="busuanzi_value_site_uv"></span></span></p>
+        <p class="mountain-footnote"><span>Wenzheng Jiang</span><span class="mountain-updated" data-i18n="footer.updated">Updated December 2026</span><span id="busuanzi_container_site_uv" style="display:none;"><span aria-hidden="true">👀</span> <span data-i18n="footer.visitors">Visitors:</span> <span id="busuanzi_value_site_uv"></span></span></p>
       </div>
     </div>
   </section>
@@ -255,56 +320,83 @@
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>
+  <script src="assets/paper-previews.js"></script>
   <script>
     (function () {
       const STRINGS = {
         en: { more: 'More &darr;', less: 'Less &uarr;', backToTop: 'Back to top' },
-        // cn: { more: '更多 &darr;', less: '收起 &uarr;', backToTop: '返回顶部' }
+        cn: { more: '更多 &darr;', less: '收起 &uarr;', backToTop: '返回顶部' }
       };
-      /* Chinese translations temporarily disabled; remove this comment block to restore.
       const I18N = {
         cn: {
-          'kicker': '关于我',
+          'atlas.link': '研究地图',
+          'nav.name': '江文钲',
+          'nav.about': '简介',
+          'nav.news': '动态',
+          'nav.research-interests': '研究兴趣',
+          'nav.publications': '论文',
+          'nav.education': '教育经历',
+          'nav.service': '学术服务',
+          'nav.awards': '荣誉',
+          'contact.scholar': '谷歌学术',
+          'topic.alignment': '多模态安全对齐（',
+          'topic.defense': '后门防御（',
+          'topic.evaluation': '安全评测（',
+          'topic.agents': '大模型协作与多智能体系统可靠性（',
+          'topic.security': '联邦学习安全（',
+          'topic.adaptation': '领域自适应（',
+          'topic.open': '开放环境下的学习（',
+          'separator': '、',
+          'close': '）',
+          'link.survey': '综述',
+          'link.fkge': 'FKGE 安全',
+          'link.project': '项目主页',
+          'pub.oral': '（口头报告）',
           'role.summary': '研究方向：可信人工智能；大模型与智能体。',
           'role.label1': '可信人工智能',
           'role.label2': '大模型与智能体',
-          'bio.p1': '<span aria-hidden="true">🎓</span> 我是<a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">国防科技大学</a>计算机学院<a href="https://baike.baidu.com/item/%E5%B9%B6%E8%A1%8C%E4%B8%8E%E5%88%86%E5%B8%83%E5%A4%84%E7%90%86%E5%9B%BD%E5%AE%B6%E9%87%8D%E7%82%B9%E5%AE%9E%E9%AA%8C%E5%AE%A4/3455087" target="_blank" rel="noreferrer">并行与分布式处理全国重点实验室</a>的博士生，师从 <a href="https://casad.cas.cn/ysxx2022/ysmd/xxjs/201911/t20191121_4724699.html" target="_blank" rel="noreferrer">王怀民院士</a> 与 <a href="https://ieeexplore.ieee.org/author/37085894197" target="_blank" rel="noreferrer">冯大为研究员</a>，同时隶属于复杂关键软件环境全国重点实验室。',
-          'bio.p2': '<span aria-hidden="true">📚</span> 在攻读博士之前，我于 2025 年 12 月从<a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">国防科技大学</a><a href="https://d2.nudt.edu.cn/" target="_blank" rel="noreferrer">大数据与决策全国重点实验室</a>提前毕业并获得硕士学位，师从<a href="https://scholar.google.com/citations?user=vi-NaH0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">王吉教授</a>与<a href="https://scholar.google.com/citations?user=pxFgkBAAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">朱晓敏研究员</a>；此前于 2023 年 6 月获得<a href="https://en.csu.edu.cn/" target="_blank" rel="noreferrer">中南大学</a>自动化专业工学学士学位。',
-          'bio.p3': '<span aria-hidden="true">🔬</span> 我的研究聚焦于可信人工智能，尤其关注大语言模型、多模态学习与自主智能体；同时研究鲁棒且自适应的联邦学习。',
-          'bio.p4': '<span aria-hidden="true">🤝</span> 如果你有兴趣与我合作，欢迎随时与我联系。',
+          'bio.p1': '<svg class="icon" aria-hidden="true"><use href="#bio-degree"/></svg> 我是<a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">国防科技大学</a>计算机学院的博士生，师从<a href="https://casad.cas.cn/ysxx2022/ysmd/xxjs/201911/t20191121_4724699.html" target="_blank" rel="noreferrer">王怀民院士</a>，同时隶属于复杂关键软件环境全国重点实验室。',
+          'bio.p2': '<svg class="icon" aria-hidden="true"><use href="#bio-books"/></svg> 在攻读博士之前，我于 2025 年 12 月从<a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">国防科技大学</a><a href="https://d2.nudt.edu.cn/" target="_blank" rel="noreferrer">大数据与决策国家级重点实验室</a>提前毕业并获得硕士学位，师从<a href="https://scholar.google.com/citations?user=vi-NaH0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">王吉教授</a>。此前于 2023 年 6 月获得<a href="https://en.csu.edu.cn/" target="_blank" rel="noreferrer">中南大学</a>自动化专业工学学士学位。',
+          'bio.p3': '我的研究聚焦于可信人工智能，尤其关注大语言模型、多模态学习与自主智能体。我也研究鲁棒且自适应的联邦学习。',
+          'bio.p4': '<svg class="icon" aria-hidden="true"><use href="#bio-connect"/></svg> 如果你有兴趣与我合作，欢迎随时与我联系。',
           'photo.title': '博士生',
           'photo.sub': '计算机科学与技术',
           'contact.email': '邮箱',
-          'heading.news': '<span aria-hidden="true">📰</span> 新闻',
+          'heading.research': '研究兴趣',
+          'research.safety.title': '可信大语言模型与智能体',
+          'research.fl.title': '联邦学习',
+          'heading.news': '最新动态',
           'heading.pub': '论文',
           'heading.edu': '教育经历',
           'heading.service': '学术服务',
           'heading.awards': '获奖与荣誉',
+          'news11.date': '2026年12月',
+          'news11.text': '<a href="#paper-mp-trace"><strong>MP-Trace</strong></a> 被 <strong>AAAI 2027</strong> 接收。',
+          'news10.date': '2026年11月',
+          'news10.text': '<a href="https://arxiv.org/abs/2611.26298" target="_blank" rel="noreferrer"><strong>DailySafe</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://arxiv.org/abs/2611.26298" target="_blank" rel="noreferrer" aria-label="DailySafe 论文" title="DailySafe 论文"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/XuankunRong/DailySafe" target="_blank" rel="noreferrer" aria-label="DailySafe GitHub" title="DailySafe GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a><a class="news-resource-icon" href="https://huggingface.co/datasets/XuankunRong/DailySafe" target="_blank" rel="noreferrer" aria-label="DailySafe Hugging Face 数据集" title="DailySafe Hugging Face 数据集"><img src="images/icon/huggingface.svg" alt="" aria-hidden="true"></a></span> 已发布。',
           'news1.date': '2026年8月',
-          'news1.text': '<a href="https://aclanthology.org/2026.findings-emnlp.1179/" target="_blank" rel="noreferrer"><strong>ReFrame</strong></a> 被 <strong>EMNLP 2026 Findings</strong> 接收。',
+          'news1.text': '<a href="https://aclanthology.org/2026.findings-emnlp.1179/" target="_blank" rel="noreferrer"><strong>ReFrame</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://aclanthology.org/2026.findings-emnlp.1179/" target="_blank" rel="noreferrer" aria-label="ReFrame 论文" title="ReFrame 论文"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a></span> 被 <strong>EMNLP 2026 Findings</strong> 接收。',
           'news2.date': '2026年6月',
-          'news2.text': '发布了一篇开放环境下联邦学习的<a href="https://openreview.net/forum?id=Mm1FmsJWD4" target="_blank" rel="noreferrer"><strong>综合综述</strong></a>。',
+          'news2.text': '发布了一篇开放环境下联邦学习的<a href="https://openreview.net/forum?id=Mm1FmsJWD4" target="_blank" rel="noreferrer"><strong>综合综述</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://openreview.net/forum?id=Mm1FmsJWD4" target="_blank" rel="noreferrer" aria-label="Federated learning survey 论文" title="Federated learning survey 论文"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a></span>。',
           'news3.date': '2026年5月',
           'news3.text': '获得 <strong>ICML 2026 金牌审稿人奖</strong>（Gold Reviewer Award）。',
           'news4.date': '2026年3月',
           'news4.text': '开始在国防科技大学攻读计算机科学与技术专业博士学位。',
           'news5.date': '2026年1月',
-          'news5.text': '<a href="https://openreview.net/forum?id=hit3hGBheP" target="_blank" rel="noreferrer"><strong>AutoEP</strong></a> 被 <strong>ICLR 2026</strong> 接收为<strong>口头报告</strong>。',
+          'news5.text': '<a href="https://openreview.net/forum?id=hit3hGBheP" target="_blank" rel="noreferrer"><strong>AutoEP</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://openreview.net/forum?id=hit3hGBheP" target="_blank" rel="noreferrer" aria-label="AutoEP 论文" title="AutoEP 论文"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/YiZheZhang12/AutoEP" target="_blank" rel="noreferrer" aria-label="AutoEP GitHub" title="AutoEP GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span> 被 <strong>ICLR 2026</strong> 接收为<strong>口头报告</strong>。',
           'news6.date': '2026年1月',
-          'news6.text': '<a href="https://doi.org/10.1145/3774904.3792117" target="_blank" rel="noreferrer"><strong>FKGE 安全</strong></a> 论文被 <strong>WWW 2026</strong> 接收为<strong>口头报告</strong>。',
+          'news6.text': '<a href="https://doi.org/10.1145/3774904.3792117" target="_blank" rel="noreferrer"><strong>FKGE 安全</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://doi.org/10.1145/3774904.3792117" target="_blank" rel="noreferrer" aria-label="FKGE security 论文" title="FKGE security 论文"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/WinzhengKong/FKGE-Security" target="_blank" rel="noreferrer" aria-label="FKGE security GitHub" title="FKGE security GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span> 论文被 <strong>WWW 2026</strong> 接收为<strong>口头报告</strong>。',
           'news7.date': '2025年12月',
           'news7.text': '从国防科技大学提前毕业，获人工智能专业硕士学位。',
           'news8.date': '2025年11月',
-          'news8.text': '<a href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer"><strong>PurMM</strong></a> 与 <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40891" target="_blank" rel="noreferrer"><strong>ToT</strong></a> 被 <strong>AAAI 2026</strong> 接收，其中 <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer"><strong>PurMM</strong></a> 入选<strong>口头报告</strong>。',
+          'news8.text': '<a href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer"><strong>PurMM</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer" aria-label="PurMM 论文" title="PurMM 论文"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/WinzhengKong/PurMM" target="_blank" rel="noreferrer" aria-label="PurMM GitHub" title="PurMM GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span> 与 <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40891" target="_blank" rel="noreferrer"><strong>ToT</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://ojs.aaai.org/index.php/AAAI/article/view/40891" target="_blank" rel="noreferrer" aria-label="ToT 论文" title="ToT 论文"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/XuankunRong/ToT" target="_blank" rel="noreferrer" aria-label="ToT GitHub" title="ToT GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span> 被 <strong>AAAI 2026</strong> 接收，其中 <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40867" target="_blank" rel="noreferrer"><strong>PurMM</strong></a> 入选<strong>口头报告</strong>。',
           'news9.date': '2025年9月',
-          'news9.text': '<a href="https://papers.neurips.cc/paper_files/paper/2025/hash/481c70828a4ff20d31a646cc6cc95f3d-Abstract-Conference.html" target="_blank" rel="noreferrer"><strong>Gains</strong></a> 被 <strong>NeurIPS 2025</strong> 接收。',
-          'pub.legend': '<sup>†</sup> 同等贡献。<sup>*</sup> 通讯作者。',
+          'news9.text': '<a href="https://papers.neurips.cc/paper_files/paper/2025/hash/481c70828a4ff20d31a646cc6cc95f3d-Abstract-Conference.html" target="_blank" rel="noreferrer"><strong>Gains</strong></a> <span class="news-resources"><a class="news-resource-icon" href="https://papers.neurips.cc/paper_files/paper/2025/hash/481c70828a4ff20d31a646cc6cc95f3d-Abstract-Conference.html" target="_blank" rel="noreferrer" aria-label="Gains 论文" title="Gains 论文"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-paper"></use></svg></a><a class="news-resource-icon" href="https://github.com/Zhong-Zhengyi/Gains" target="_blank" rel="noreferrer" aria-label="Gains GitHub" title="Gains GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#news-icon-github"></use></svg></a></span> 被 <strong>NeurIPS 2025</strong> 接收。',
+          'pub.legend': '<sup>†</sup> 同等贡献。',
           'tag.all': '全部',
           'tag.llm': '大模型与智能体',
           'tag.fl': '联邦学习',
           'tag.safety': 'AI 安全',
-          'link.paper': '论文',
-          'link.code': '代码',
           'link.pdf': '最新 PDF',
           'pub1.desc': '对联邦知识图谱嵌入中无目标投毒攻击的系统性攻防研究。',
           'pub2.desc': '一种注意力引导的测试时防御方法，无需重新训练即可净化可疑视觉 token。',
@@ -315,17 +407,20 @@
           'pub7.desc': '面向开集联邦学习的新知识细粒度发现与快速适应。',
           'pub8.desc': '策略蒸馏实现联邦强化学习中异构智能体间的知识共享。',
           'pub9.desc': '用于评估日常多轮多模态交互中动态安全意识的基准。',
+          'pub10.desc': '面向大语言模型多智能体系统的轻量级多视角故障归因。',
           'edu1.degree': '博士',
-          'edu1.td': '<strong>国防科技大学</strong><br>计算机学院<div class="education-affiliation"><strong>复杂关键软件环境全国重点实验室</strong></div>导师：<a href="https://casad.cas.cn/ysxx2022/ysmd/xxts/201911/t20191121_4724699.html" target="_blank" rel="noreferrer">王怀民院士</a> 与 <a href="https://ieeexplore.ieee.org/author/37085894197" target="_blank" rel="noreferrer">冯大为研究员</a>',
-          'edu1.date': '2026年3月 - 至今',
+          'edu1.td': '<strong>国防科技大学</strong><br>计算机学院<div class="education-affiliation"><strong>复杂关键软件环境全国重点实验室</strong></div>导师：<a href="https://casad.cas.cn/ysxx2022/ysmd/xxts/201911/t20191121_4724699.html" target="_blank" rel="noreferrer">王怀民院士</a>',
+          'edu1.date': '2026年3月至今',
           'edu2.degree': '硕士',
-          'edu2.td': '<strong>国防科技大学</strong><br>大数据与决策全国重点实验室<br>导师：<a href="https://scholar.google.com/citations?user=vi-NaH0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">王吉教授</a> 与 <a href="https://scholar.google.com/citations?user=pxFgkBAAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">朱晓敏研究员</a>',
-          'edu2.date': '2023年9月 - 2025年12月<br><strong>提前毕业</strong>',
+          'edu2.td': '<strong>国防科技大学</strong><br>大数据与决策国家级重点实验室<br>导师：<a href="https://scholar.google.com/citations?user=vi-NaH0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">王吉教授</a>',
+          'edu2.date': '2023年9月至2025年12月<br><strong>提前毕业</strong>',
           'edu3.degree': '学士',
           'edu3.td': '<strong>中南大学</strong><br>自动化学院',
-          'edu3.date': '2019年9月 - 2023年6月',
-          'service.conf': '<strong>会议：</strong> NeurIPS 2026 · ICML 2026 · CVPR 2027 · AAAI（2026，2027） · WWW 2026 · AAMAS 2027',
+          'edu3.date': '2019年9月至2023年6月',
+          'service.conf': '<strong>会议：</strong> NeurIPS 2026 · ICML（2026，2027） · CVPR 2027 · AAAI（2026，2027） · IJCAI 2027 · WWW（2026，2027） · AAMAS 2027',
           'service.journal': '<strong>期刊：</strong> IEEE TDSC · IEEE TKDE · IEEE TNNLS · IEEE TCYB · TMLR · IEEE TCE',
+          'award5': '国防科技大学计算机学院优秀学员',
+          'award5.date': '2026年11月',
           'award1': '国家奖学金',
           'award1.date': '2025年11月',
           'award2': '国防科技大学校级优秀学员',
@@ -337,25 +432,77 @@
           'footer.h2': '不断探索',
           'footer.sub': '超越前辈，超越自己，超越对手。',
           'footer.cta': '与我联系',
-          'footer.updated': '最后更新：2026年9月。',
+          'footer.updated': '最后更新于2026年12月',
           'footer.visitors': '访客：'
         }
       };
-      */
+      const langToggle = document.getElementById('lang-toggle');
+      let lang = 'en';
+      try {
+        if (localStorage.getItem('homepage-lang') === 'cn') lang = 'cn';
+      } catch {}
 
-      // Use English even when a visitor previously selected Chinese.
-      const lang = 'en';
-      // To restore the language switch, remove the English-only declaration above
-      // and uncomment this initialization and the applyLang block below.
-      // let lang = 'en';
-      // try {
-      //   const savedLang = localStorage.getItem('homepage-lang');
-      //   if (savedLang === 'en' || savedLang === 'cn') lang = savedLang;
-      // } catch (e) { /* private mode */ }
-      // const i18nEls = Array.from(document.querySelectorAll('[data-i18n]'));
-      // i18nEls.forEach(function (el) { el.dataset.i18nEn = el.innerHTML; });
-      // const langEn = document.getElementById('langEn');
-      // const langCn = document.getElementById('langCn');
+      const translations = Array.from(document.querySelectorAll('[data-i18n]'), element => ({
+        element, en: element.innerHTML, cn: I18N.cn[element.dataset.i18n]
+      }));
+
+      const themeToggle = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      themeToggle.addEventListener('click', () => {
+        const dark = root.dataset.theme !== 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        themeToggle.setAttribute('aria-pressed', String(dark));
+        try { localStorage.setItem('homepage-theme', root.dataset.theme); } catch {}
+      });
+
+      const nav = document.getElementById('site-nav');
+      const menuToggle = document.getElementById('nav-toggle');
+      function setMenu(open) {
+        nav.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+      }
+      menuToggle.addEventListener('click', event => {
+        const open = !nav.classList.contains('open');
+        setMenu(open);
+        if (open && event.detail === 0) nav.querySelector('a').focus();
+      });
+      document.addEventListener('focusin', event => {
+        if (!nav.contains(event.target) && event.target !== menuToggle) setMenu(false);
+      });
+      matchMedia('(max-width: 980px)').addEventListener('change', () => setMenu(false));
+      document.addEventListener('click', event => {
+        if (!menuToggle.contains(event.target)) setMenu(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && nav.classList.contains('open')) {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+      const navLinks = Array.from(nav.querySelectorAll('a'));
+      const sections = navLinks.map(link => document.querySelector(link.hash));
+      function syncNav() {
+        const atEnd = window.scrollY + innerHeight >= root.scrollHeight - 2;
+        let index = 0;
+        if (atEnd) {
+          // On tall screens, Service and Awards may share the last scroll position.
+          const target = sections.findIndex(section => '#' + section.id === location.hash);
+          index = target >= 0 && sections[target].getBoundingClientRect().top >= 76
+            ? target : sections.length - 1;
+        } else {
+          sections.forEach((section, i) => {
+            if (section.getBoundingClientRect().top <= 115) index = i;
+          });
+        }
+        if (navLinks[index].hasAttribute('aria-current')) return;
+        nav.querySelector('[aria-current]').removeAttribute('aria-current');
+        navLinks[index].setAttribute('aria-current', 'location');
+      }
+      window.addEventListener('scroll', syncNav, { passive: true });
+      window.addEventListener('hashchange', syncNav);
+      window.addEventListener('resize', syncNav);
+      syncNav();
 
       const profileRole = document.querySelector('.profile-role');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -366,6 +513,22 @@
       reducedMotion.addEventListener('change', syncRoleRotation);
       document.addEventListener('visibilitychange', syncRoleRotation);
       syncRoleRotation();
+
+      const circuit = document.querySelector('.circuit');
+      const sensor = document.getElementById('sensor');
+      const profile = circuit.parentElement;
+      function lightCircuit(event) {
+        if (reducedMotion.matches) return;
+        const rect = circuit.getBoundingClientRect();
+        const x = (event.clientX - rect.left) * 270 / rect.width;
+        const y = (event.clientY - rect.top) * 120 / rect.height;
+        circuit.classList.toggle('lit', x > -40 && y < 200);
+        sensor.setAttribute('cx', x);
+        sensor.setAttribute('cy', y);
+      }
+      profile.addEventListener('pointermove', lightCircuit, { passive: true });
+      profile.addEventListener('pointerdown', lightCircuit, { passive: true });
+      profile.addEventListener('pointerleave', () => circuit.classList.remove('lit'));
 
       const emailMenu = document.querySelector('.profile-email-menu');
       document.addEventListener('pointerdown', function (event) {
@@ -395,7 +558,7 @@
 
       const newsList = document.querySelector('.compact-news');
       const newsToggle = document.getElementById('newsToggle');
-      if (newsList.querySelectorAll('.news-item').length > 5) newsToggle.classList.add('visible');
+      if (newsList.querySelectorAll('.news-item').length > 7) newsToggle.classList.add('visible');
       newsToggle.addEventListener('click', function () {
         const expanded = newsList.classList.toggle('expanded');
         newsToggle.setAttribute('aria-expanded', String(expanded));
@@ -407,6 +570,10 @@
       let activePublicationTag = 'all';
       let publicationsExpanded = false;
       function renderPublications() {
+        document.querySelectorAll('.tag-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.tag === activePublicationTag);
+          btn.setAttribute('aria-pressed', String(btn.dataset.tag === activePublicationTag));
+        });
         const matchingRows = rows.filter(function (row) {
           return activePublicationTag === 'all' || row.dataset.tags.split(',').includes(activePublicationTag);
         });
@@ -421,8 +588,6 @@
         const count = tag === 'all' ? rows.length : rows.filter(function (row) { return row.dataset.tags.split(',').includes(tag); }).length;
         button.insertAdjacentHTML('beforeend', '<span class="tag-count">' + count + '</span>');
         button.addEventListener('click', function () {
-          document.querySelectorAll('.tag-btn').forEach(function (item) { item.classList.remove('active'); });
-          button.classList.add('active');
           activePublicationTag = tag;
           publicationsExpanded = false;
           renderPublications();
@@ -432,31 +597,74 @@
         publicationsExpanded = !publicationsExpanded;
         renderPublications();
       });
+      function revealPaper(row) {
+        activePublicationTag = 'all';
+        publicationsExpanded = true;
+        renderPublications();
+        row.tabIndex = -1;
+        row.focus({ preventScroll: true });
+        row.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' });
+      }
       renderPublications();
+      setupPaperPreviews(rows, revealPaper);
       const backToTop = document.getElementById('backToTop');
       window.addEventListener('scroll', function () { backToTop.classList.toggle('visible', window.scrollY > 300); }, { passive: true });
-      backToTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      backToTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' }); });
 
-      // function applyLang(next, persist) {
-      //   lang = next;
-      //   if (persist) { try { localStorage.setItem('homepage-lang', lang); } catch (e) { /* private mode */ } }
-      //   document.documentElement.lang = lang === 'cn' ? 'zh-CN' : 'en';
-      //   i18nEls.forEach(function (el) {
-      //     const cn = I18N.cn[el.dataset.i18n];
-      //     el.innerHTML = lang === 'cn' && cn ? cn : el.dataset.i18nEn;
-      //   });
-      //   langEn.classList.toggle('active', lang === 'en');
-      //   langCn.classList.toggle('active', lang === 'cn');
-      //   langEn.setAttribute('aria-pressed', String(lang === 'en'));
-      //   langCn.setAttribute('aria-pressed', String(lang === 'cn'));
-      //   newsToggle.innerHTML = newsList.classList.contains('expanded') ? STRINGS[lang].less : STRINGS[lang].more;
-      //   publicationToggle.innerHTML = publicationsExpanded ? STRINGS[lang].less : STRINGS[lang].more;
-      //   backToTop.title = STRINGS[lang].backToTop;
-      //   backToTop.setAttribute('aria-label', STRINGS[lang].backToTop);
-      // }
-      // langEn.addEventListener('click', function () { applyLang('en', true); });
-      // langCn.addEventListener('click', function () { applyLang('cn', true); });
-      // applyLang(lang, false);
+      const labels = {
+        'Main navigation': '主导航',
+        'Menu': '菜单',
+        'Dark mode': '深色模式',
+        'Contact and academic profiles': '联系方式与学术主页',
+        'Portrait': '个人照片',
+        'Portrait of Wenzheng Jiang': '江文钲的个人照片',
+        'Footer landscape': '页脚',
+        'National University of Defense Technology logo': '国防科技大学校徽',
+        'Central South University logo': '中南大学校徽',
+        'National Key Laboratory of Big Data and Decision logo': '大数据与决策国家级重点实验室标志'
+      };
+      const attributes = [];
+      document.querySelectorAll('[aria-label], [alt], [title]').forEach(element => {
+        if (element.closest('[data-i18n]')) return;
+        for (const attr of ['aria-label', 'alt', 'title']) {
+          const en = element.getAttribute(attr);
+          if (!en) continue;
+          const cn = labels[en] || en.replace(/ paper$/, ' 论文')
+            .replace('Hugging Face dataset', 'Hugging Face 数据集')
+            .replace(/^Open the full (.+) (framework|construction) figure$/, '查看 $1 完整示意图');
+          if (cn !== en) attributes.push({ element, attr, en, cn });
+        }
+      });
+
+      function applyLang() {
+        const chinese = lang === 'cn';
+        root.lang = chinese ? 'zh-CN' : 'en';
+        document.title = chinese ? '江文钲 | Wenzheng Jiang' : 'Wenzheng Jiang';
+        langToggle.lang = chinese ? 'en' : 'zh-CN';
+        langToggle.textContent = chinese ? 'EN' : '中文';
+        langToggle.setAttribute('aria-label', chinese ? 'Switch to English' : '切换到中文');
+        translations.forEach(entry => {
+          entry.element.innerHTML = entry[lang] ?? entry.en;
+        });
+        attributes.forEach(entry => entry.element.setAttribute(entry.attr, entry[lang]));
+        newsToggle.innerHTML = newsList.classList.contains('expanded') ? STRINGS[lang].less : STRINGS[lang].more;
+        publicationToggle.innerHTML = publicationsExpanded ? STRINGS[lang].less : STRINGS[lang].more;
+        backToTop.title = STRINGS[lang].backToTop;
+        backToTop.setAttribute('aria-label', backToTop.title);
+        syncNav();
+      }
+      langToggle.addEventListener('click', () => {
+        // Different line lengths can shift the section or paper being read.
+        const anchor = Array.from(document.querySelectorAll('main > section, .publication-row, .news-item, .mountain-footer'))
+          .filter(el => el.getClientRects().length && el.getBoundingClientRect().top <= 115).pop();
+        const top = anchor?.getBoundingClientRect().top;
+        lang = lang === 'en' ? 'cn' : 'en';
+        try { localStorage.setItem('homepage-lang', lang); } catch {}
+        applyLang();
+        if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
+      });
+      langToggle.hidden = false;
+      if (lang === 'cn') applyLang();
     })();
   </script>
   <script>
