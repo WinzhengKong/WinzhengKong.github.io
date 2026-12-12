@@ -1,9 +1,7 @@
 'use strict';
 
 const $ = selector => document.querySelector(selector);
-const groups = atlasData.groups;
-const paths = [['Multimodal safety', '多模态安全'], ['LLMs & agents', '大模型与智能体'], ['Federated learning', '联邦学习']];
-const papers = groups.flat().map(name => atlasData.papers.find(p => p.name === name));
+const papers = atlasData.papers;
 const owner = 'Wenzheng Jiang';
 const byAuthor = new Map();
 
@@ -28,7 +26,7 @@ const t = (en, cn) => chinese ? cn : en;
 const network = () => location.hash === '#coauthors';
 const dialog = $('dialog');
 const input = $('#search');
-let current = papers.find(p => p.name === 'PurMM') || papers[0];
+let current = papers[0];
 let selected = null;
 let matches = papers;
 
@@ -102,8 +100,7 @@ function showPaper(paper) {
 function renderPapers() {
   const words = input.value.trim().toLowerCase().split(/\s+/);
   matches = papers.filter(p => {
-    const topic = paths[groups.findIndex(group => group.includes(p.name))];
-    const text = [p.name, p.title, p.authors, p.venue, ...p.q, ...p.desc, ...topic].join(' ').toLowerCase();
+    const text = [p.name, p.title, p.authors, p.venue, ...p.q, ...p.desc, p.keywords].join(' ').toLowerCase();
     return words.every(word => text.includes(word));
   });
   updateControls();
@@ -112,13 +109,11 @@ function renderPapers() {
     $('#stage').innerHTML = '<button class="control" id="reset">'+t('Clear search', '清空搜索')+'</button>';
     return;
   }
-  $('aside').innerHTML = groups.map((group, index) => {
-    const buttons = matches.filter(p => group.includes(p.name)).map(p =>
-      `<button data-paper="${papers.indexOf(p)}" class="item">${p.name}
-         <span class="venue">${p.venue.replace(' (Oral)', '').replace(' Findings', '')}</span>
-       </button>`).join('');
-    return buttons ? `<div class="group"><h3>${t(...paths[index])}</h3><div class="track">${buttons}</div></div>` : '';
-  }).join('');
+  const buttons = matches.map(p =>
+    `<button data-paper="${papers.indexOf(p)}" class="item">${p.name}
+       <span class="venue">${p.venue.replace(' (Oral)', '').replace(' Findings', '')}</span>
+     </button>`).join('');
+  $('aside').innerHTML = `<div class="track">${buttons}</div>`;
   showPaper(matches.includes(current) ? current : matches[0]);
 }
 

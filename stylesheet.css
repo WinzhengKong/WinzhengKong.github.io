@@ -100,7 +100,30 @@ sup { font-size: .74em; line-height: 0; }
 :lang(zh-CN) .service-list li { grid-template-columns: 80px 1fr; }
 #nav-toggle, .icon-sun, [data-theme="dark"] .icon-moon { display: none; }
 [data-theme="dark"] .icon-sun { display: block; }
-main { display: grid; gap: var(--gap); padding: 28px 0 0; grid-template-columns: minmax(0, 1fr); }
+/* The dawn scene shares its sky with the margins of the profile. */
+.dawn {
+  --span: clamp(1020px, 100vw, 1800px);
+  position: relative; height: calc(var(--span) * .122);
+  pointer-events: none; user-select: none;
+}
+.panorama {
+  position: absolute; inset: 0 0 auto;
+  height: calc(var(--span) * .2875); overflow: hidden;
+  background: linear-gradient(110deg, #142d4d, #4e6b98 65%, #c6988c 77%, #556b87);
+  mask-image: linear-gradient(black 40%, transparent 99%);
+}
+.panorama img, .starlight {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: max(100%, var(--span)); height: 100%;
+}
+.starlight { height: 60%; }
+@media (max-width: 980px) {
+  .dawn { --span: max(660px, 106vw); height: calc(var(--span) * .135); }
+}
+@media (max-width: 600px) {
+  .panorama img, .starlight { transform: translateX(-54%); }
+}
+main { position: relative; display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); scroll-margin-top: 240px; }
 .profile-card, .content-section, .mountain-footer {
   border-radius: var(--radius);
   border: 1px solid var(--edge);
@@ -120,6 +143,8 @@ main { display: grid; gap: var(--gap); padding: 28px 0 0; grid-template-columns:
 
 /* Portrait and biography */
 .profile-card {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--surface) 94%, transparent), var(--surface) 60%);
+  box-shadow: 0 12px 44px #173d7314, inset 0 1px 0 #ffffff25;
   display: grid;
   grid-template-columns: clamp(222px, 22vw, 264px) minmax(0, 1fr);
   grid-template-areas: "photo name" "photo bio" "photo contacts";
@@ -438,7 +463,6 @@ a:hover papertitle { color: var(--blue); }
   #site-nav a { height: 43px; padding: 0 14px; border-radius: 10px; }
   #site-nav a[aria-current] { background: var(--tint); }
   #site-nav a::after { display: none; }
-  main { padding-top: 18px; }
   .profile-card { column-gap: 24px; }
   .circuit { width: 18%; }
   .profile-contacts { gap: 8px; grid-template-columns: 1fr 1.35fr 1fr; }
@@ -470,7 +494,6 @@ a:hover papertitle { color: var(--blue); }
 @media (max-width: 640px) {
   :root { --width: calc(100% - 24px); --pad: 18px; --radius: 12px; --gap: 14px; }
   body { font-size: 15px; line-height: 1.6; }
-  main { padding-top: 14px; }
   .site-bar { height: 58px; gap: 8px; }
   #lang-toggle { width: 47px; font-size: 13px; }
   .brand { font-size: 17px; gap: 7px; }

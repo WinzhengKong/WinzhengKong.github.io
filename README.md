@@ -25,7 +25,9 @@ visual styling in `stylesheet.css`, and the portrait in `images/profile-photo.we
 After editing publications in `index.html`, run `python scripts/sync_atlas.py`
 with Python 3.9+ and `beautifulsoup4` to refresh `assets/atlas-data.js`.
 For a new paper, add a unique `paper-…` row ID, a question in both languages,
-and its reading group in the script. The network counts distinct coauthor names
+and a `TIMELINE` entry with the acceptance or release month and search keywords.
+The atlas shows the newest papers first, using entry order within each month.
+The network counts distinct coauthor names
 from the listed papers after removing equal-contribution markers.
 
 ## Visitor counter

@@ -34,7 +34,7 @@ function chunk(type,data) {
   out.writeUInt32BE(crc32(out.subarray(4,-4)),out.length-4);
   return out;
 }
-function bake(name,w,h,shader) {
+function bake(name,w,h,shader,quality=93) {
   const head=Buffer.alloc(13);
   head.writeUInt32BE(w);head.writeUInt32BE(h,4);head[8]=8;head[9]=2;
   const pixels=new Uint8ClampedArray((w*3+1)*h);
@@ -46,7 +46,7 @@ function bake(name,w,h,shader) {
   const file=path.join(dir,name+'.png');
   fs.writeFileSync(file, Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',head),
     chunk('IDAT',deflateSync(pixels)),chunk('IEND',Buffer.alloc(0))]));
-  execFileSync('cwebp',['-quiet','-sharp_yuv','-q','93',file,'-o',path.join(__dirname,'../images',name+'.webp')]);
+  execFileSync('cwebp',['-quiet','-sharp_yuv','-q',String(quality),file,'-o',path.join(__dirname,'../images',name+'.webp')]);
   fs.unlinkSync(file);
   fs.rmdirSync(dir);
 }
@@ -91,5 +91,8 @@ function plasma(u,v) {
   }
   return [240*corona+178*arc,90*corona+91*arc,18*corona+32*arc];
 }
-bake('stellar-dust',2048,1024,nebula);
-bake('stellar-core',768,768,plasma);
+if (require.main === module) {
+  bake('stellar-dust',2048,1024,nebula);
+  bake('stellar-core',768,768,plasma);
+}
+module.exports = {bake, noise, fbm, clamp, random};

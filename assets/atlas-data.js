@@ -2,81 +2,8 @@
 const atlasData = {
   "papers": [
     {
-      "name": "FKGE",
-      "q": [
-        "How robust are federated knowledge graph embeddings to poisoning?",
-        "联邦知识图谱嵌入能抵御投毒吗？"
-      ],
-      "title": "Unveiling and Mitigating Untargeted Poisoning Attacks on Federated Knowledge Graph Embedding",
-      "venue": "WWW 2026 (Oral)",
-      "desc": [
-        "A systematic attack-and-defense study of untargeted poisoning in federated knowledge graph embedding.",
-        "对联邦知识图谱嵌入中无目标投毒攻击的系统性攻防研究。"
-      ],
-      "authors": "Wenzheng Jiang, Ke Liang, Wenke Huang, Xiongtao Zhang, Zhenxing Xu, Guancheng Wan, Cheston Tan, Flint Xiaofeng Fan, Ji Wang",
-      "src": "images/papers/fkge-framework.webp",
-      "alt": "Framework of the FKGE poisoning attacks and learning-based defense",
-      "links": [
-        [
-          "Paper",
-          "https://doi.org/10.1145/3774904.3792117"
-        ],
-        [
-          "GitHub",
-          "https://github.com/WinzhengKong/FKGE-Security"
-        ]
-      ]
-    },
-    {
-      "name": "PurMM",
-      "q": [
-        "Can we neutralize a backdoor without retraining the model?",
-        "不重新训练模型，能清除后门的影响吗？"
-      ],
-      "title": "PurMM: Attention-Guided Test-Time Backdoor Purification in Multimodal Large Language Models",
-      "venue": "AAAI 2026 (Oral)",
-      "desc": [
-        "An attention-guided test-time defense that purifies suspicious visual tokens without retraining.",
-        "一种注意力引导的测试时防御方法，无需重新训练即可净化可疑视觉 token。"
-      ],
-      "authors": "Wenzheng Jiang†, Ke Liang†, Xuankun Rong†, Jingxuan Zhou, Zhengyi Zhong, Guancheng Wan, Ji Wang",
-      "src": "images/papers/purmm-framework.webp",
-      "alt": "Architecture of PurMM",
-      "links": [
-        [
-          "Paper",
-          "https://ojs.aaai.org/index.php/AAAI/article/view/40867"
-        ],
-        [
-          "GitHub",
-          "https://github.com/WinzhengKong/PurMM"
-        ]
-      ]
-    },
-    {
-      "name": "ReFrame",
-      "q": [
-        "Can reframing an input make a multimodal model safer?",
-        "换一种方式组织输入，能让多模态模型更安全吗？"
-      ],
-      "title": "ReFrame: Evidence-Guided Test-Time Safety Alignment in Multimodal Large Language Models",
-      "venue": "EMNLP 2026 Findings",
-      "desc": [
-        "A training-free input-reframing framework for multimodal safety alignment at inference time.",
-        "一种免训练的输入重构框架，在推理阶段实现多模态安全对齐。"
-      ],
-      "authors": "Wenzheng Jiang, Xuankun Rong, Yuanzhao Zhai, Dawei Feng, Huaimin Wang",
-      "src": "images/papers/reframe-framework.webp",
-      "alt": "Overall pipeline of ReFrame",
-      "links": [
-        [
-          "Paper",
-          "https://aclanthology.org/2026.findings-emnlp.1179/"
-        ]
-      ]
-    },
-    {
       "name": "MP-Trace",
+      "keywords": "LLMs & agents 大模型与智能体",
       "q": [
         "When agents fail together, which step went wrong?",
         "多个智能体协作失败时，问题出在哪一步？"
@@ -93,59 +20,8 @@ const atlasData = {
       "links": []
     },
     {
-      "name": "Gains",
-      "q": [
-        "How can federated models adapt to unfamiliar classes?",
-        "联邦模型如何适应从未见过的类别？"
-      ],
-      "title": "Gains: Fine-grained Federated Domain Adaptation in Open Set",
-      "venue": "NeurIPS 2025",
-      "desc": [
-        "Fine-grained discovery and rapid adaptation of new knowledge in open-set federated learning.",
-        "面向开集联邦学习的新知识细粒度发现与快速适应。"
-      ],
-      "authors": "Zhengyi Zhong†, Wenzheng Jiang†, Weidong Bao, Ji Wang, Cheems Wang, Guanbo Wang, Yongheng Deng, Ju Ren",
-      "src": "images/papers/gains-framework.webp",
-      "alt": "Knowledge discovery and adaptation framework of Gains",
-      "links": [
-        [
-          "Paper",
-          "https://papers.neurips.cc/paper_files/paper/2025/hash/481c70828a4ff20d31a646cc6cc95f3d-Abstract-Conference.html"
-        ],
-        [
-          "GitHub",
-          "https://github.com/Zhong-Zhengyi/Gains"
-        ]
-      ]
-    },
-    {
-      "name": "FedHPD",
-      "q": [
-        "Can different agents learn from one another’s policies?",
-        "不同的智能体如何相互学习决策策略？"
-      ],
-      "title": "FedHPD: Heterogeneous Federated Reinforcement Learning via Policy Distillation",
-      "venue": "AAMAS 2025",
-      "desc": [
-        "Policy distillation enables knowledge sharing among heterogeneous agents in federated reinforcement learning.",
-        "策略蒸馏实现联邦强化学习中异构智能体间的知识共享。"
-      ],
-      "authors": "Wenzheng Jiang, Ji Wang, Xiongtao Zhang, Weidong Bao, Cheston Tan, Flint Xiaofeng Fan",
-      "src": "images/papers/fedhpd-framework.png",
-      "alt": "Illustration of FedHPD",
-      "links": [
-        [
-          "Paper",
-          "https://arxiv.org/abs/2502.00870"
-        ],
-        [
-          "GitHub",
-          "https://github.com/WinzhengKong/FedHPD"
-        ]
-      ]
-    },
-    {
       "name": "DailySafe",
+      "keywords": "Multimodal safety 多模态安全",
       "q": [
         "Can a model spot a risk that only emerges over several turns?",
         "风险在多轮对话中逐渐显现，模型能察觉吗？"
@@ -179,7 +55,31 @@ const atlasData = {
       ]
     },
     {
+      "name": "ReFrame",
+      "keywords": "Multimodal safety 多模态安全",
+      "q": [
+        "Can reframing an input make a multimodal model safer?",
+        "换一种方式组织输入，能让多模态模型更安全吗？"
+      ],
+      "title": "ReFrame: Evidence-Guided Test-Time Safety Alignment in Multimodal Large Language Models",
+      "venue": "EMNLP 2026 Findings",
+      "desc": [
+        "A training-free input-reframing framework for multimodal safety alignment at inference time.",
+        "一种免训练的输入重构框架，在推理阶段实现多模态安全对齐。"
+      ],
+      "authors": "Wenzheng Jiang, Xuankun Rong, Yuanzhao Zhai, Dawei Feng, Huaimin Wang",
+      "src": "images/papers/reframe-framework.webp",
+      "alt": "Overall pipeline of ReFrame",
+      "links": [
+        [
+          "Paper",
+          "https://aclanthology.org/2026.findings-emnlp.1179/"
+        ]
+      ]
+    },
+    {
       "name": "FL Survey",
+      "keywords": "Federated learning 联邦学习",
       "q": [
         "How do federated models adapt, keep learning and forget?",
         "联邦模型如何适应变化、持续学习和遗忘？"
@@ -206,6 +106,7 @@ const atlasData = {
     },
     {
       "name": "AutoEP",
+      "keywords": "LLMs & agents 大模型与智能体",
       "q": [
         "Can language models tune an optimizer as it runs?",
         "大模型能在优化算法运行时自动调参吗？"
@@ -231,7 +132,62 @@ const atlasData = {
       ]
     },
     {
+      "name": "FKGE",
+      "keywords": "Federated learning 联邦学习",
+      "q": [
+        "How robust are federated knowledge graph embeddings to poisoning?",
+        "联邦知识图谱嵌入能抵御投毒吗？"
+      ],
+      "title": "Unveiling and Mitigating Untargeted Poisoning Attacks on Federated Knowledge Graph Embedding",
+      "venue": "WWW 2026 (Oral)",
+      "desc": [
+        "A systematic attack-and-defense study of untargeted poisoning in federated knowledge graph embedding.",
+        "对联邦知识图谱嵌入中无目标投毒攻击的系统性攻防研究。"
+      ],
+      "authors": "Wenzheng Jiang, Ke Liang, Wenke Huang, Xiongtao Zhang, Zhenxing Xu, Guancheng Wan, Cheston Tan, Flint Xiaofeng Fan, Ji Wang",
+      "src": "images/papers/fkge-framework.webp",
+      "alt": "Framework of the FKGE poisoning attacks and learning-based defense",
+      "links": [
+        [
+          "Paper",
+          "https://doi.org/10.1145/3774904.3792117"
+        ],
+        [
+          "GitHub",
+          "https://github.com/WinzhengKong/FKGE-Security"
+        ]
+      ]
+    },
+    {
+      "name": "PurMM",
+      "keywords": "Multimodal safety 多模态安全",
+      "q": [
+        "Can we neutralize a backdoor without retraining the model?",
+        "不重新训练模型，能清除后门的影响吗？"
+      ],
+      "title": "PurMM: Attention-Guided Test-Time Backdoor Purification in Multimodal Large Language Models",
+      "venue": "AAAI 2026 (Oral)",
+      "desc": [
+        "An attention-guided test-time defense that purifies suspicious visual tokens without retraining.",
+        "一种注意力引导的测试时防御方法，无需重新训练即可净化可疑视觉 token。"
+      ],
+      "authors": "Wenzheng Jiang†, Ke Liang†, Xuankun Rong†, Jingxuan Zhou, Zhengyi Zhong, Guancheng Wan, Ji Wang",
+      "src": "images/papers/purmm-framework.webp",
+      "alt": "Architecture of PurMM",
+      "links": [
+        [
+          "Paper",
+          "https://ojs.aaai.org/index.php/AAAI/article/view/40867"
+        ],
+        [
+          "GitHub",
+          "https://github.com/WinzhengKong/PurMM"
+        ]
+      ]
+    },
+    {
       "name": "ToT",
+      "keywords": "Multimodal safety 多模态安全",
       "q": [
         "Can small changes in meaning expose a hidden backdoor?",
         "细微的语义变化能暴露隐藏的后门吗？"
@@ -255,24 +211,60 @@ const atlasData = {
           "https://github.com/XuankunRong/ToT"
         ]
       ]
+    },
+    {
+      "name": "Gains",
+      "keywords": "Federated learning 联邦学习",
+      "q": [
+        "How can federated models adapt to unfamiliar classes?",
+        "联邦模型如何适应从未见过的类别？"
+      ],
+      "title": "Gains: Fine-grained Federated Domain Adaptation in Open Set",
+      "venue": "NeurIPS 2025",
+      "desc": [
+        "Fine-grained discovery and rapid adaptation of new knowledge in open-set federated learning.",
+        "面向开集联邦学习的新知识细粒度发现与快速适应。"
+      ],
+      "authors": "Zhengyi Zhong†, Wenzheng Jiang†, Weidong Bao, Ji Wang, Cheems Wang, Guanbo Wang, Yongheng Deng, Ju Ren",
+      "src": "images/papers/gains-framework.webp",
+      "alt": "Knowledge discovery and adaptation framework of Gains",
+      "links": [
+        [
+          "Paper",
+          "https://papers.neurips.cc/paper_files/paper/2025/hash/481c70828a4ff20d31a646cc6cc95f3d-Abstract-Conference.html"
+        ],
+        [
+          "GitHub",
+          "https://github.com/Zhong-Zhengyi/Gains"
+        ]
+      ]
+    },
+    {
+      "name": "FedHPD",
+      "keywords": "Federated learning 联邦学习",
+      "q": [
+        "Can different agents learn from one another’s policies?",
+        "不同的智能体如何相互学习决策策略？"
+      ],
+      "title": "FedHPD: Heterogeneous Federated Reinforcement Learning via Policy Distillation",
+      "venue": "AAMAS 2025",
+      "desc": [
+        "Policy distillation enables knowledge sharing among heterogeneous agents in federated reinforcement learning.",
+        "策略蒸馏实现联邦强化学习中异构智能体间的知识共享。"
+      ],
+      "authors": "Wenzheng Jiang, Ji Wang, Xiongtao Zhang, Weidong Bao, Cheston Tan, Flint Xiaofeng Fan",
+      "src": "images/papers/fedhpd-framework.png",
+      "alt": "Illustration of FedHPD",
+      "links": [
+        [
+          "Paper",
+          "https://arxiv.org/abs/2502.00870"
+        ],
+        [
+          "GitHub",
+          "https://github.com/WinzhengKong/FedHPD"
+        ]
+      ]
     }
-  ],
-  "groups": [
-    [
-      "DailySafe",
-      "ReFrame",
-      "PurMM",
-      "ToT"
-    ],
-    [
-      "AutoEP",
-      "MP-Trace"
-    ],
-    [
-      "FL Survey",
-      "Gains",
-      "FedHPD",
-      "FKGE"
-    ]
   ]
 };
