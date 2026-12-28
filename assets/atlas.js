@@ -16,13 +16,10 @@ for (const paper of papers) {
 const authors = [...byAuthor.keys()].sort((a, b) =>
   byAuthor.get(b).length - byAuthor.get(a).length || a.localeCompare(b));
 
-let chinese = false;
 let dark = false;
 try {
-  chinese = localStorage.getItem('homepage-lang') === 'cn';
   dark = localStorage.getItem('homepage-theme') === 'dark';
 } catch {}
-const t = (en, cn) => chinese ? cn : en;
 const network = () => location.hash === '#coauthors';
 const dialog = $('dialog');
 const input = $('#search');
@@ -31,24 +28,21 @@ let selected = null;
 let matches = papers;
 
 function updateControls() {
-  document.documentElement.lang = t('en', 'zh-CN');
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   $('#theme').setAttribute('aria-pressed', dark);
-  $('#theme').ariaLabel = t('Dark mode', '深色模式');
-  $('#lang').textContent = t('中文', 'EN');
-  $('#lang').lang = t('zh-CN', 'en');
-  $('.brand strong').textContent = t(owner, '江文钲');
-  $('.back').textContent = t('← Back to homepage', '← 返回主页');
-  $('#prev').ariaLabel = t('Previous paper', '上一篇');
-  $('#next').ariaLabel = t('Next paper', '下一篇');
-  $('#close').ariaLabel = t('Close', '关闭');
+  $('#theme').ariaLabel = 'Dark mode';
+  $('.brand strong').textContent = owner;
+  $('.back').textContent = '← Back to homepage';
+  $('#prev').ariaLabel = 'Previous paper';
+  $('#next').ariaLabel = 'Next paper';
+  $('#close').ariaLabel = 'Close';
   const graph = network();
-  $('h1').textContent = graph ? t('Coauthor Galaxy', '合作星系') : t('Research Atlas', '研究地图');
+  $('h1').textContent = graph ? 'Coauthor Galaxy' : 'Research Atlas';
   document.title = $('h1').textContent + ' · ' + $('.brand strong').textContent;
-  input.placeholder = graph ? t('Find a coauthor…', '查找合作者…') : t('Paper, author, venue…', '搜索论文、作者、会议…');
+  input.placeholder = graph ? 'Find a coauthor…' : 'Paper, author, venue…';
   input.ariaLabel = input.placeholder;
   $('#switch-view').href = graph ? '#papers' : '#coauthors';
-  $('#switch-view span').textContent = graph ? t('Research Atlas', '研究地图') : t('Coauthor Galaxy', '合作星系');
+  $('#switch-view span').textContent = graph ? 'Research Atlas' : 'Coauthor Galaxy';
   $('.shell').hidden = graph;
   $('#network').hidden = !graph;
   $('.step').hidden = graph || matches.length < 2;
@@ -56,16 +50,14 @@ function updateControls() {
 }
 
 function paperSheet(paper) {
-  const lang = Number(chinese);
-  const labels = { Paper: '论文', Dataset: '数据集', Project: '项目主页', 'Latest PDF': '最新 PDF' };
   const resources = paper.links.map(([label, url]) =>
-    `<a href="${url}" target="_blank" rel="noreferrer">${t(label, labels[label] || label)} ↗</a>`).join('');
-  const equal = paper.authors.includes('†') ? '<br>† ' + t('Equal contribution', '同等贡献') : '';
+    `<a href="${url}" target="_blank" rel="noreferrer">${label} ↗</a>`).join('');
+  const equal = paper.authors.includes('†') ? '<br>† Equal contribution' : '';
   return `<article class="sheet">
     <div class="tag">${paper.name}<span>${paper.venue}</span></div>
-    <h2>${paper.q[lang]}</h2>
-    <p class="desc">${paper.desc[lang]}</p>
-    <button class="figure" aria-label="${t('Enlarge figure', '放大框架图')}">
+    <h2>${paper.q[0]}</h2>
+    <p class="desc">${paper.desc[0]}</p>
+    <button class="figure" aria-label="Enlarge figure">
       <img src="${paper.src}" alt="${paper.alt}">
       <span class="zoom"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m10 6V4h-6M4 14v6h6m10-6v6h-6"/></svg></span>
     </button>
@@ -73,7 +65,7 @@ function paperSheet(paper) {
     <div class="authors">${paper.authors.replace(owner, '<strong>'+owner+'</strong>')}${equal}</div>
     ${resources ? '<div class="res">'+resources+'</div>' : ''}
   </article>
-  <div class="foot"><span>${t('← → Browse · F Enlarge · / Search', '← → 切换 · F 放大 · / 搜索')}</span></div>`;
+  <div class="foot"><span>← → Browse · F Enlarge · / Search</span></div>`;
 }
 
 function scrollList(container, node) {
@@ -105,8 +97,8 @@ function renderPapers() {
   });
   updateControls();
   if (!matches.length) {
-    $('aside').textContent = t('No matching papers.', '未找到匹配论文。');
-    $('#stage').innerHTML = '<button class="control" id="reset">'+t('Clear search', '清空搜索')+'</button>';
+    $('aside').textContent = 'No matching papers.';
+    $('#stage').innerHTML = '<button class="control" id="reset">Clear search</button>';
     return;
   }
   const buttons = matches.map(p =>
@@ -146,27 +138,27 @@ function renderNetwork() {
   updateControls();
   const query = input.value.trim().toLowerCase();
   const list = authors.filter(n => n.toLowerCase().includes(query));
-  $('.directory span').textContent = t('Coauthors', '合作者')+' · '+list.length;
-  $('.legend').innerHTML = t('Joint papers','合作篇数')+'<span>1</span><span>2</span><span>3+</span>';
-  $('#map-help').textContent = t('Drag to rotate · Select a planet to see joint papers', '拖动旋转星系 · 点击行星查看共同论文');
-  canvas.setAttribute('aria-label', t('Coauthors in 3D. Use the left and right arrow keys to browse.', '三维合作星系，按左右键选择合作者。'));
-  for (const [id,en,zh] of [['rotate','Auto orbit','自动公转'],['out','Zoom out','缩小'],['in','Zoom in','放大'],['home-view','Reset view','复位']]) {
+  $('.directory span').textContent = 'Coauthors'+' · '+list.length;
+  $('.legend').innerHTML = 'Joint papers'+'<span>1</span><span>2</span><span>3+</span>';
+  $('#map-help').textContent = 'Drag to rotate · Select a planet to see joint papers';
+  canvas.setAttribute('aria-label', 'Coauthors in 3D. Use the left and right arrow keys to browse.');
+  for (const [id,en] of [['rotate','Auto orbit'],['out','Zoom out'],['in','Zoom in'],['home-view','Reset view']]) {
     const button = document.getElementById(id);
-    button.title = t(en,zh);
+    button.title = en;
     button.setAttribute('aria-label',button.title);
   }
   if (query || document.activeElement === input) selected = query ? list[0] || null : null;
   authorList.innerHTML = list.map(name =>
     `<button data-author="${authors.indexOf(name)}" ${name===selected?'aria-current="true"':''}>${name}<span>${byAuthor.get(name).length}</span></button>`
-  ).join('') || '<button id="reset">'+t('Clear search','清空搜索')+'</button>';
+  ).join('') || '<button id="reset">Clear search</button>';
   setDirectory(Boolean(query) && document.activeElement === input);
   const works = selected ? byAuthor.get(selected) : papers;
-  const label = selected ? t(works.length + (works.length===1?' joint paper':' joint papers'),'合作论文 '+works.length+' 篇') :
-    t(papers.length + ' papers · ' + authors.length + ' coauthors',papers.length+' 篇论文 · '+authors.length+' 位合作者');
-  $('.details').innerHTML = !list.length ? t('No matching coauthors.', '没有匹配的合作者。') :
-    `<h3>${selected || t(owner,'江文钲')}<small>${label}</small></h3>
+  const label = selected ? works.length + (works.length === 1 ? ' joint paper' : ' joint papers') :
+    papers.length + ' papers · ' + authors.length + ' coauthors';
+  $('.details').innerHTML = !list.length ? 'No matching coauthors.' :
+    `<h3>${selected || owner}<small>${label}</small></h3>
      <div class="work-links">${works.map(p=>`<button data-paper="${papers.indexOf(p)}" title="${p.title}">${p.name}</button>`).join('')}</div>`;
-  drawSystem(t(owner, '江文钲'),authors.indexOf(selected),query?new Set(list.map(n=>authors.indexOf(n))):null);
+  drawSystem(owner,authors.indexOf(selected),query?new Set(list.map(n=>authors.indexOf(n))):null);
 }
 
 function render() {
@@ -181,11 +173,6 @@ function move(delta) {
 input.addEventListener('input', render);
 $('#prev').onclick = () => move(-1);
 $('#next').onclick = () => move(1);
-$('#lang').onclick = () => {
-  chinese = !chinese;
-  try { localStorage.setItem('homepage-lang', t('en', 'cn')); } catch {}
-  render();
-};
 $('#theme').onclick = () => {
   dark = !dark;
   try { localStorage.setItem('homepage-theme', dark ? 'dark' : 'light'); } catch {}

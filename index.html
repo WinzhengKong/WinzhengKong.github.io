@@ -12,14 +12,10 @@
       if (localStorage.getItem('homepage-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-  <script defer src="assets/orbit.js"></script>
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=plain-en">
 </head>
 <body>
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="bio-degree" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5ZM6 11v6q6 5 12 0v-6m4-2v7"/></symbol>
-    <symbol id="bio-books" viewBox="0 0 24 24"><path d="M3 4h4v16H3zM10 4v16M14 5l4-1 4 15-4 1zM3 8h4"/></symbol>
-    <symbol id="bio-connect" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></symbol>
     <symbol id="news-icon-paper" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8M8 15h8M8 18h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
     <symbol id="news-icon-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.104.769-.244.769-.542 0-.267-.01-.974-.015-1.912-3.13.68-3.791-1.509-3.791-1.509-.512-1.3-1.25-1.646-1.25-1.646-1.023-.7.077-.686.077-.686 1.13.08 1.724 1.16 1.724 1.16 1.006 1.723 2.64 1.225 3.282.936.102-.728.393-1.225.715-1.507-2.5-.285-5.13-1.25-5.13-5.561 0-1.228.44-2.233 1.16-3.02-.116-.285-.503-1.43.11-2.98 0 0 .945-.302 3.094 1.154A10.77 10.77 0 0 1 12 6.183c.956.005 1.918.129 2.818.378 2.148-1.456 3.091-1.154 3.091-1.154.614 1.55.228 2.695.112 2.98.722.787 1.159 1.792 1.159 3.02 0 4.322-2.633 5.273-5.142 5.552.404.348.764 1.034.764 2.084 0 1.505-.014 2.719-.014 3.088 0 .3.203.65.774.54A11.252 11.252 0 0 0 12 .75Z"></path></symbol>
   </svg>
@@ -45,28 +41,21 @@
         <a data-i18n="nav.service" href="#service">Service</a>
         <a data-i18n="nav.awards" href="#awards">Awards</a>
       </nav>
-      <button type="button" id="lang-toggle" lang="zh-CN" aria-label="切换到中文" hidden>中文</button>
       <button class="icon-button" id="theme-toggle" type="button" aria-label="Dark mode"><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg></button>
       <button class="icon-button" id="nav-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </header>
-  <div class="dawn" aria-hidden="true">
-    <div class="panorama">
-      <img src="images/orbital-dawn.webp?v=twilight" width="3200" height="920" alt="" fetchpriority="high">
-      <canvas class="starlight"></canvas>
-    </div>
-  </div>
   <main id="about">
         <section class="profile-card" aria-labelledby="profile-name">
           <svg class="circuit" aria-hidden="true" viewBox="0 0 270 120" fill="none" stroke="currentColor">
             <defs>
-              <path id="trace" d="M270 38H174l-38 38H62"/>
-              <path id="return" d="M270 52h-88l-40 40H98"/>
+              <path id="trace" d="M270 34H183L148 69H112L78 45L34 63"/>
+              <path id="return" d="M270 50H191L151 90H113L68 99L34 63"/>
               <g id="wires">
-                <path d="M270 24H168l-36 36H97m173 6h-82l-25 25v12"/>
+                <path d="M270 18H175L145 48H119M270 66H199L165 100V108"/>
+                <path d="M68 99L78 45L119 48L112 69L68 99M112 69L113 90L148 69L151 90" opacity=".62"/>
                 <use href="#trace"/><use href="#return"/>
-                <circle cx="163" cy="106" r="3"/><circle cx="94" cy="60" r="3"/>
-                <circle cx="59" cy="76" r="3"/><circle cx="95" cy="92" r="3"/>
+                <circle cx="165" cy="108" r="3"/><circle cx="119" cy="48" r="3"/>
               </g>
               <radialGradient id="sensor" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100">
                 <stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
@@ -75,13 +64,25 @@
             <use href="#wires" opacity=".27"/>
             <use class="lit-wires" href="#wires" stroke="url(#sensor)" stroke-width="2"/>
             <use class="signal" href="#trace"/><use class="signal" href="#return"/>
+            <g class="nodes" fill="currentColor" stroke="none">
+              <g>
+                <circle cx="34" cy="63" r="2.8"/><circle cx="112" cy="69" r="3"/>
+                <circle cx="151" cy="90" r="2.3"/><circle cx="59" cy="27" r="1.3"/>
+                <circle cx="102" cy="107" r="1.4"/><circle cx="205" cy="93" r="1.3"/>
+              </g>
+              <g>
+                <circle cx="78" cy="45" r="2.7"/><circle cx="68" cy="99" r="2.4"/>
+                <circle cx="113" cy="90" r="2"/><circle cx="148" cy="69" r="2.5"/>
+                <circle cx="16" cy="89" r="1.4"/><circle cx="126" cy="23" r="1.5"/>
+              </g>
+            </g>
           </svg>
           <header class="profile-header">
             <h1 id="profile-name">
               <span>Wenzheng Jiang</span>
               <span class="profile-name-cn" lang="zh-CN">江文钲</span>
             </h1>
-            <div class="profile-role"><svg class="icon icon-terminal" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 7 7-7 7"/></svg>
+            <div class="profile-role">
               <span class="profile-role-summary" data-i18n="role.summary">Research interests: Trustworthy AI; LLM &amp; Agent.</span>
               <span class="profile-role-labels" aria-hidden="true">
                 <span data-i18n="role.label1">Trustworthy AI</span>
@@ -91,13 +92,13 @@
           </header>
           <div class="profile-copy">
             <p data-i18n="bio.p1">
-              <svg class="icon" aria-hidden="true"><use href="#bio-degree"/></svg> I am a Ph.D. student in the College of Computer Science and Technology at
+              I am a Ph.D. student in the College of Computer Science and Technology at
               <a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">National University of Defense Technology</a>,
               advised by <a href="https://casad.cas.cn/ysxx2022/ysmd/xxjs/201911/t20191121_4724699.html" target="_blank" rel="noreferrer">Prof. Huaimin Wang</a>.
               I am also affiliated with the State Key Laboratory of Complex &amp; Critical Software Environment.
             </p>
             <p data-i18n="bio.p2">
-              <svg class="icon" aria-hidden="true"><use href="#bio-books"/></svg> Before beginning my Ph.D., I received my M.S. degree from <a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">National University of Defense Technology</a> in December 2025 (early graduation). My research at the <a href="https://d2.nudt.edu.cn/" target="_blank" rel="noreferrer">National Key Laboratory of Big Data and Decision</a> was supervised by <a href="https://scholar.google.com/citations?user=vi-NaH0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">Prof. Ji Wang</a>.
+              Before beginning my Ph.D., I received my M.S. degree from <a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">National University of Defense Technology</a> in December 2025 (early graduation). My research at the <a href="https://d2.nudt.edu.cn/" target="_blank" rel="noreferrer">National Key Laboratory of Big Data and Decision</a> was supervised by <a href="https://scholar.google.com/citations?user=vi-NaH0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">Prof. Ji Wang</a>.
               I previously earned my B.Eng. degree in Automation from <a href="https://en.csu.edu.cn/" target="_blank" rel="noreferrer">Central South University</a> in June 2023.
             </p>
           </div>
@@ -161,7 +162,7 @@
               </ul>
             </div>
           </div>
-          <p class="research-invitation" data-i18n="bio.p4"><svg class="icon" aria-hidden="true"><use href="#bio-connect"/></svg> If you are interested in collaborating with me, always feel free to contact me.</p>
+          <p class="research-invitation" data-i18n="bio.p4">If you are interested in collaborating with me, always feel free to contact me.</p>
         </section>
 
         <section id="publications" class="page-section content-section">
@@ -290,7 +291,7 @@
           <h2><svg class="icon icon-service" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="9" y="2" width="6" height="5" rx="1" fill="var(--surface)"/><path d="m8 14 3 3 5-6"/></svg><span data-i18n="heading.service">Academic Service</span></h2>
           <ul class="review-list service-list">
             <li data-i18n="service.conf"><strong>Conferences:</strong> NeurIPS 2026 · ICML (2026, 2027) · CVPR 2027 · AAAI (2026, 2027) · IJCAI 2027 · WWW (2026, 2027) · AAMAS 2027</li>
-            <li data-i18n="service.journal"><strong>Journals:</strong> IEEE TDSC · IEEE TKDE · IEEE TNNLS · IEEE TCYB · TMLR · IEEE TCE</li>
+            <li data-i18n="service.journal"><strong>Journals:</strong> IEEE TDSC · IEEE TIFS · IEEE TKDE · IEEE TNNLS · IEEE TCYB · TMLR · IEEE TCE</li>
           </ul>
         </section>
 
@@ -306,34 +307,21 @@
         </section>
   </main>
 
-  <section class="mountain-footer" aria-label="Footer landscape">
-    <div class="mountain-stage">
-      <picture>
-        <source type="image/webp" srcset="images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w" sizes="(max-width: 680px) calc(100vw - 30px), (max-width: 1120px) calc(100vw - 56px), 1064px">
-        <img class="mountain-img" src="images/experience/background.jpeg" alt="" loading="lazy" decoding="async" fetchpriority="low">
-      </picture>
-      <div class="mountain-fallback" style="display:none;"></div>
-      <div class="mountain-content">
-        <h2 data-i18n="footer.h2">Keep Exploring</h2>
-        <p class="mountain-sub" data-i18n="footer.sub">Surpass predecessors, surpass yourself, surpass rivals.</p>
-        <a href="mailto:jiangwenzheng@nudt.edu.cn" class="mountain-cta"><span data-i18n="footer.cta">Get in Touch</span></a>
-        <p class="mountain-footnote"><span>Wenzheng Jiang</span><span class="mountain-updated" data-i18n="footer.updated">Updated December 2026</span><span id="busuanzi_container_site_uv" style="display:none;"><span aria-hidden="true">👀</span> <span data-i18n="footer.visitors">Visitors:</span> <span id="busuanzi_value_site_uv"></span></span></p>
-      </div>
-    </div>
-  </section>
+  <footer class="site-footer">
+    <h2 data-i18n="footer.h2">Surpass predecessors, surpass yourself, surpass rivals.</h2>
+    <p class="footer-footnote"><span>Wenzheng Jiang</span><span class="footer-updated" data-i18n="footer.updated">Updated December 2026</span><span id="busuanzi_container_site_uv" style="display:none;"><span data-i18n="footer.visitors">Visitors:</span> <span id="busuanzi_value_site_uv"></span></span></p>
+  </footer>
 
   <button id="backToTop" type="button" title="Back to top" aria-label="Back to top">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>
-  <script src="assets/paper-previews.js"></script>
+  <script src="assets/paper-previews.js?v=plain-en"></script>
   <script>
     (function () {
-      const STRINGS = {
-        en: { more: 'More &darr;', less: 'Less &uarr;', backToTop: 'Back to top' },
-        cn: { more: '更多 &darr;', less: '收起 &uarr;', backToTop: '返回顶部' }
-      };
+      const STRINGS = { more: 'More &darr;', less: 'Less &uarr;' };
+      /* Inactive translation source used by the atlas generator.
       const I18N = {
         cn: {
           'atlas.link': '研究地图',
@@ -362,10 +350,10 @@
           'role.summary': '研究方向：可信人工智能；大模型与智能体。',
           'role.label1': '可信人工智能',
           'role.label2': '大模型与智能体',
-          'bio.p1': '<svg class="icon" aria-hidden="true"><use href="#bio-degree"/></svg> 我是<a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">国防科技大学</a>计算机学院的博士生，师从<a href="https://casad.cas.cn/ysxx2022/ysmd/xxjs/201911/t20191121_4724699.html" target="_blank" rel="noreferrer">王怀民院士</a>，同时隶属于复杂关键软件环境全国重点实验室。',
-          'bio.p2': '<svg class="icon" aria-hidden="true"><use href="#bio-books"/></svg> 在攻读博士之前，我于 2025 年 12 月从<a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">国防科技大学</a><a href="https://d2.nudt.edu.cn/" target="_blank" rel="noreferrer">大数据与决策国家级重点实验室</a>提前毕业并获得硕士学位，师从<a href="https://scholar.google.com/citations?user=vi-NaH0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">王吉教授</a>。此前于 2023 年 6 月获得<a href="https://en.csu.edu.cn/" target="_blank" rel="noreferrer">中南大学</a>自动化专业工学学士学位。',
+          'bio.p1': '我是<a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">国防科技大学</a>计算机学院的博士生，师从<a href="https://casad.cas.cn/ysxx2022/ysmd/xxjs/201911/t20191121_4724699.html" target="_blank" rel="noreferrer">王怀民院士</a>，同时隶属于复杂关键软件环境全国重点实验室。',
+          'bio.p2': '在攻读博士之前，我于 2025 年 12 月从<a href="https://english.nudt.edu.cn/" target="_blank" rel="noreferrer">国防科技大学</a><a href="https://d2.nudt.edu.cn/" target="_blank" rel="noreferrer">大数据与决策国家级重点实验室</a>提前毕业并获得硕士学位，师从<a href="https://scholar.google.com/citations?user=vi-NaH0AAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">王吉教授</a>。此前于 2023 年 6 月获得<a href="https://en.csu.edu.cn/" target="_blank" rel="noreferrer">中南大学</a>自动化专业工学学士学位。',
           'bio.p3': '我的研究聚焦于可信人工智能，尤其关注大语言模型、多模态学习与自主智能体。我也研究鲁棒且自适应的联邦学习。',
-          'bio.p4': '<svg class="icon" aria-hidden="true"><use href="#bio-connect"/></svg> 如果你有兴趣与我合作，欢迎随时与我联系。',
+          'bio.p4': '如果你有兴趣与我合作，欢迎随时与我联系。',
           'photo.title': '博士生',
           'photo.sub': '计算机科学与技术',
           'contact.email': '邮箱',
@@ -425,7 +413,7 @@
           'edu3.td': '<strong>中南大学</strong><br>自动化学院',
           'edu3.date': '2019年9月至2023年6月',
           'service.conf': '<strong>会议：</strong> NeurIPS 2026 · ICML（2026，2027） · CVPR 2027 · AAAI（2026，2027） · IJCAI 2027 · WWW（2026，2027） · AAMAS 2027',
-          'service.journal': '<strong>期刊：</strong> IEEE TDSC · IEEE TKDE · IEEE TNNLS · IEEE TCYB · TMLR · IEEE TCE',
+          'service.journal': '<strong>期刊：</strong> IEEE TDSC · IEEE TIFS · IEEE TKDE · IEEE TNNLS · IEEE TCYB · TMLR · IEEE TCE',
           'award5': '国防科技大学计算机学院优秀学员',
           'award5.date': '2026年11月',
           'award1': '国家奖学金',
@@ -436,22 +424,12 @@
           'award3.date': '2025年1月',
           'award4': '“华为杯”第二十一届中国研究生数学建模竞赛一等奖（前 1.19%）',
           'award4.date': '2024年12月',
-          'footer.h2': '不断探索',
-          'footer.sub': '超越前辈，超越自己，超越对手。',
-          'footer.cta': '与我联系',
+          'footer.h2': '超越前辈，超越自己，超越对手。',
           'footer.updated': '最后更新于2026年12月',
           'footer.visitors': '访客：'
         }
       };
-      const langToggle = document.getElementById('lang-toggle');
-      let lang = 'en';
-      try {
-        if (localStorage.getItem('homepage-lang') === 'cn') lang = 'cn';
-      } catch {}
-
-      const translations = Array.from(document.querySelectorAll('[data-i18n]'), element => ({
-        element, en: element.innerHTML, cn: I18N.cn[element.dataset.i18n]
-      }));
+      */
 
       const themeToggle = document.getElementById('theme-toggle');
       const root = document.documentElement;
@@ -548,28 +526,13 @@
         }
       });
 
-      // Reveal each section once as it approaches the viewport. Content remains
-      // visible by default if motion is reduced or IntersectionObserver is absent.
-      if ('IntersectionObserver' in window && !reducedMotion.matches) {
-        const sectionObserver = new IntersectionObserver(function (entries, observer) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('section-arriving');
-            observer.unobserve(entry.target);
-          });
-        }, { rootMargin: '0px 0px 100px 0px', threshold: 0 });
-        document.querySelectorAll('.profile-card, .content-section, .mountain-footer').forEach(function (section) {
-          sectionObserver.observe(section);
-        });
-      }
-
       const newsList = document.querySelector('.compact-news');
       const newsToggle = document.getElementById('newsToggle');
       if (newsList.querySelectorAll('.news-item').length > 7) newsToggle.classList.add('visible');
       newsToggle.addEventListener('click', function () {
         const expanded = newsList.classList.toggle('expanded');
         newsToggle.setAttribute('aria-expanded', String(expanded));
-        newsToggle.innerHTML = expanded ? STRINGS[lang].less : STRINGS[lang].more;
+        newsToggle.innerHTML = expanded ? STRINGS.less : STRINGS.more;
       });
 
       const rows = Array.from(document.querySelectorAll('.publication-row'));
@@ -588,7 +551,7 @@
         rows.forEach(function (row) { row.style.display = visibleRows.includes(row) ? '' : 'none'; });
         publicationToggle.classList.toggle('visible', matchingRows.length > 2);
         publicationToggle.setAttribute('aria-expanded', String(publicationsExpanded));
-        publicationToggle.innerHTML = publicationsExpanded ? STRINGS[lang].less : STRINGS[lang].more;
+        publicationToggle.innerHTML = publicationsExpanded ? STRINGS.less : STRINGS.more;
       }
       document.querySelectorAll('.tag-btn').forEach(function (button) {
         const tag = button.dataset.tag;
@@ -618,60 +581,6 @@
       window.addEventListener('scroll', function () { backToTop.classList.toggle('visible', window.scrollY > 300); }, { passive: true });
       backToTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' }); });
 
-      const labels = {
-        'Main navigation': '主导航',
-        'Menu': '菜单',
-        'Dark mode': '深色模式',
-        'Contact and academic profiles': '联系方式与学术主页',
-        'Portrait': '个人照片',
-        'Portrait of Wenzheng Jiang': '江文钲的个人照片',
-        'Footer landscape': '页脚',
-        'National University of Defense Technology logo': '国防科技大学校徽',
-        'Central South University logo': '中南大学校徽',
-        'National Key Laboratory of Big Data and Decision logo': '大数据与决策国家级重点实验室标志'
-      };
-      const attributes = [];
-      document.querySelectorAll('[aria-label], [alt], [title]').forEach(element => {
-        if (element.closest('[data-i18n]')) return;
-        for (const attr of ['aria-label', 'alt', 'title']) {
-          const en = element.getAttribute(attr);
-          if (!en) continue;
-          const cn = labels[en] || en.replace(/ paper$/, ' 论文')
-            .replace('Hugging Face dataset', 'Hugging Face 数据集')
-            .replace(/^Open the full (.+) (framework|construction) figure$/, '查看 $1 完整示意图');
-          if (cn !== en) attributes.push({ element, attr, en, cn });
-        }
-      });
-
-      function applyLang() {
-        const chinese = lang === 'cn';
-        root.lang = chinese ? 'zh-CN' : 'en';
-        document.title = chinese ? '江文钲 | Wenzheng Jiang' : 'Wenzheng Jiang';
-        langToggle.lang = chinese ? 'en' : 'zh-CN';
-        langToggle.textContent = chinese ? 'EN' : '中文';
-        langToggle.setAttribute('aria-label', chinese ? 'Switch to English' : '切换到中文');
-        translations.forEach(entry => {
-          entry.element.innerHTML = entry[lang] ?? entry.en;
-        });
-        attributes.forEach(entry => entry.element.setAttribute(entry.attr, entry[lang]));
-        newsToggle.innerHTML = newsList.classList.contains('expanded') ? STRINGS[lang].less : STRINGS[lang].more;
-        publicationToggle.innerHTML = publicationsExpanded ? STRINGS[lang].less : STRINGS[lang].more;
-        backToTop.title = STRINGS[lang].backToTop;
-        backToTop.setAttribute('aria-label', backToTop.title);
-        syncNav();
-      }
-      langToggle.addEventListener('click', () => {
-        // Different line lengths can shift the section or paper being read.
-        const anchor = Array.from(document.querySelectorAll('main > section, .publication-row, .news-item, .mountain-footer'))
-          .filter(el => el.getClientRects().length && el.getBoundingClientRect().top <= 115).pop();
-        const top = anchor?.getBoundingClientRect().top;
-        lang = lang === 'en' ? 'cn' : 'en';
-        try { localStorage.setItem('homepage-lang', lang); } catch {}
-        applyLang();
-        if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
-      });
-      langToggle.hidden = false;
-      if (lang === 'cn') applyLang();
     })();
   </script>
   <script>

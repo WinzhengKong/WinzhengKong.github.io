@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
-  --ink: #132642; --muted: #586c87; --blue: #245fe5; --line: #dde5f1;
-  --wash: #f1f6ff; --canvas: #f6f9fd; --surface: white; --selected: #e3edff;
-  --text: #415773; --mono: "SFMono-Regular", Consolas, monospace;
+  --ink: #162f4c; --muted: #586c87; --blue: #175bac; --line: #dde5f1;
+  --wash: #f1f6ff; --canvas: white; --surface: white; --selected: #edf4ff;
+  --text: #304157; --mono: "SFMono-Regular", Consolas, monospace;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -24,7 +24,7 @@ header{background:var(--surface);border-bottom:1px solid var(--line)}
 .bar,.row,.tools,.bar .search,.res,.tag,.step{display:flex;align-items:center;gap:12px}
 .bar{min-height:74px}
 .bar strong{font-size:18px;letter-spacing:-.5px}
-.wordmark{color:#386fff;width:69px}
+.wordmark{color:var(--blue);width:69px}
 .bar .search{margin-left:auto;padding:7px 10px;border:1px solid var(--line);border-radius:8px;gap:7px;color:var(--muted);background:var(--wash)}
 input{min-width:0;width:215px;border:0;background:transparent;font-size:14px}
 input:focus-visible{outline:none}
@@ -49,12 +49,12 @@ aside{padding:5px 0}
 .track:before{content:"";position:absolute;top:21px;bottom:20px;left:11px;width:1px;background:#c4d5ec}
 .item{display:flex;position:relative;align-items:center;width:100%;gap:10px;text-align:left;padding:10px 9px 10px 29px;min-height:44px;font-weight:600;font-size:16px;border-radius:7px;transition:background .2s}
 .item:before{content:"";position:absolute;left:8px;width:5px;height:5px;border-radius:50%;border:1px solid #98acce;background:var(--surface)}
-.item[aria-current]{color:var(--blue);background:linear-gradient(90deg,var(--selected),transparent)}
-.item[aria-current]:before{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 4px #cfdeff}
+.item[aria-current]{color:var(--blue);background:var(--selected)}
+.item[aria-current]:before{background:var(--blue);border-color:var(--blue)}
 .item:hover{background:var(--wash)}
 .venue{margin-left:auto;font-size:12px;font-weight:400;white-space:nowrap}
 #stage{min-width:0}
-.sheet{background:var(--surface);box-shadow:0 5px 25px #19365706;border:1px solid var(--line);border-radius:14px;padding:26px 30px 22px;min-width:0;display:flex;flex-direction:column}
+.sheet{border-left:1px solid var(--line);padding:8px 0 8px 30px;min-width:0;display:flex;flex-direction:column}
 .tag{gap:11px;color:var(--blue);font:600 14px var(--mono)}
 .tag span{color:var(--muted);border-left:1px solid var(--line);padding-left:11px;font-weight:400}
 h2{font-size:clamp(24px,2.2vw,32px);line-height:1.2;letter-spacing:-.8px;text-wrap:balance;margin:12px 0 10px}
@@ -67,8 +67,6 @@ h2{font-size:clamp(24px,2.2vw,32px);line-height:1.2;letter-spacing:-.8px;text-wr
 .authors{color:var(--muted);font-size:13px;margin-top:4px}
 .res{gap:8px;margin-top:16px;flex-wrap:wrap}
 .res a{font-size:13px;min-height:33px;padding:5px 11px;color:var(--blue)}
-.res a:first-child{background:#245fe5;border-color:#245fe5;color:white}
-.res a:first-child:hover{background:#144ecf;color:white}
 .foot{margin-top:15px;font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:14px}
 
 dialog{background:var(--surface);border:0;border-radius:12px;padding:16px;max-width:96vw;max-height:94vh;color:var(--ink);width:1300px}
@@ -78,11 +76,11 @@ dialog img{background:white;display:block;width:100%;height:auto;max-height:78vh
 @media(max-width:920px){.shell{grid-template-columns:214px 1fr;gap:13px}
 .item{font-size:14px}
 .venue{font-size:11px}
-.sheet{padding:19px}}
+.sheet{padding-left:19px}}
 @media(max-width:730px){
 .bar{flex-wrap:wrap;gap:9px;padding:10px 0}
 .bar .search{order:3;width:100%}
-.bar input{flex:1}#lang{margin-left:auto}
+.bar input{flex:1}
 .bar strong{font-size:16px}
 main{padding-top:17px}
 h1{font-size:22px}
@@ -97,7 +95,7 @@ aside{overflow:auto;scrollbar-width:thin;padding-bottom:9px;margin-bottom:9px}
 .item{width:auto;white-space:nowrap;background:var(--surface);padding:5px 10px;border:1px solid var(--line);min-height:35px}
 .item[aria-current]{border-color:#87adff;background:var(--wash)}
 .figure{height:185px;margin:12px 0;padding:8px 0}
-.sheet{padding:16px}
+.sheet{border-left:0;border-top:1px solid var(--line);padding:16px 0}
 h2{font-size:23px}
 .desc{font-size:15px}
 .foot{display:none}
