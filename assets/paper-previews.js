@@ -28,7 +28,7 @@ function setupPaperPreviews(rows, revealPaper) {
     image.alt = '';
     image.loading = 'eager';
     const heading = document.createElement('strong');
-    const venue = row.querySelector('em')?.textContent || 'Survey';
+    const venue = row.querySelector('em')?.textContent || (document.documentElement.lang === 'en' ? 'Survey' : '综述');
     heading.textContent = link.textContent.trim() + ' · ' + venue;
     const description = document.createElement('p');
     description.textContent = row.querySelector('p').textContent;
@@ -98,6 +98,7 @@ function setupPaperPreviews(rows, revealPaper) {
   preview.addEventListener('pointerenter', () => clearTimeout(timer));
   preview.addEventListener('pointerleave', hide);
   document.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
+  document.getElementById('lang-toggle').addEventListener('click', hide);
   window.addEventListener('resize', hide);
   window.addEventListener('scroll', hide, { passive: true });
   if (byLink.has(location.hash)) jump(byLink.get(location.hash));

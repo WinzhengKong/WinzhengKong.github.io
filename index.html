@@ -12,7 +12,7 @@
       if (localStorage.getItem('homepage-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=english">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=bilingual">
 </head>
 <body>
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
@@ -41,6 +41,7 @@
         <a data-i18n="nav.service" href="#service">Service</a>
         <a data-i18n="nav.awards" href="#awards">Awards</a>
       </nav>
+      <button type="button" id="lang-toggle" lang="zh-CN" aria-label="切换到中文" hidden>中文</button>
       <button class="icon-button" id="theme-toggle" type="button" aria-label="Dark mode"><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg></button>
       <button class="icon-button" id="nav-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
@@ -79,7 +80,7 @@
           </svg>
           <header class="profile-header">
             <h1 id="profile-name">
-              <span>Wenzheng Jiang</span>
+              <span data-i18n="nav.name">Wenzheng Jiang</span>
             </h1>
             <div class="profile-role">
               <span class="profile-role-summary" data-i18n="role.summary">Research interests: Trustworthy AI; LLM &amp; Agent.</span>
@@ -315,11 +316,13 @@
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>
-  <script src="assets/paper-previews.js?v=plain-en"></script>
+  <script src="assets/paper-previews.js?v=bilingual"></script>
   <script>
     (function () {
-      const STRINGS = { more: 'More &darr;', less: 'Less &uarr;' };
-      /* Inactive translation source used by the atlas generator.
+      const STRINGS = {
+        en: { more: 'More &darr;', less: 'Less &uarr;', backToTop: 'Back to top' },
+        cn: { more: '更多 &darr;', less: '收起 &uarr;', backToTop: '返回顶部' }
+      };
       const I18N = {
         cn: {
           'nav.name': '江文钲',
@@ -426,7 +429,15 @@
           'footer.visitors': '访客：'
         }
       };
-      */
+      const langToggle = document.getElementById('lang-toggle');
+      let lang = 'en';
+      try {
+        if (localStorage.getItem('homepage-lang') === 'cn') lang = 'cn';
+      } catch {}
+
+      const translations = Array.from(document.querySelectorAll('[data-i18n]'), element => ({
+        element, en: element.innerHTML, cn: I18N.cn[element.dataset.i18n]
+      }));
 
       const themeToggle = document.getElementById('theme-toggle');
       const root = document.documentElement;
@@ -529,7 +540,7 @@
       newsToggle.addEventListener('click', function () {
         const expanded = newsList.classList.toggle('expanded');
         newsToggle.setAttribute('aria-expanded', String(expanded));
-        newsToggle.innerHTML = expanded ? STRINGS.less : STRINGS.more;
+        newsToggle.innerHTML = expanded ? STRINGS[lang].less : STRINGS[lang].more;
       });
 
       const rows = Array.from(document.querySelectorAll('.publication-row'));
@@ -548,7 +559,7 @@
         rows.forEach(function (row) { row.style.display = visibleRows.includes(row) ? '' : 'none'; });
         publicationToggle.classList.toggle('visible', matchingRows.length > 2);
         publicationToggle.setAttribute('aria-expanded', String(publicationsExpanded));
-        publicationToggle.innerHTML = publicationsExpanded ? STRINGS.less : STRINGS.more;
+        publicationToggle.innerHTML = publicationsExpanded ? STRINGS[lang].less : STRINGS[lang].more;
       }
       document.querySelectorAll('.tag-btn').forEach(function (button) {
         const tag = button.dataset.tag;
@@ -578,6 +589,59 @@
       window.addEventListener('scroll', function () { backToTop.classList.toggle('visible', window.scrollY > 300); }, { passive: true });
       backToTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' }); });
 
+      const labels = {
+        'Main navigation': '主导航',
+        'Menu': '菜单',
+        'Dark mode': '深色模式',
+        'Contact and academic profiles': '联系方式与学术主页',
+        'Portrait': '个人照片',
+        'Portrait of Wenzheng Jiang': '江文钲的个人照片',
+        'National University of Defense Technology logo': '国防科技大学校徽',
+        'Central South University logo': '中南大学校徽',
+        'National Key Laboratory of Big Data and Decision logo': '大数据与决策国家级重点实验室标志'
+      };
+      const attributes = [];
+      document.querySelectorAll('[aria-label], [alt], [title]').forEach(element => {
+        if (element.closest('[data-i18n]')) return;
+        for (const attr of ['aria-label', 'alt', 'title']) {
+          const en = element.getAttribute(attr);
+          if (!en) continue;
+          const cn = labels[en] || en.replace(/ paper$/, ' 论文')
+            .replace('Hugging Face dataset', 'Hugging Face 数据集')
+            .replace(/^Open the full (.+) (framework|construction) figure$/, '查看 $1 完整示意图');
+          if (cn !== en) attributes.push({ element, attr, en, cn });
+        }
+      });
+
+      function applyLang() {
+        const chinese = lang === 'cn';
+        root.lang = chinese ? 'zh-CN' : 'en';
+        document.title = chinese ? '江文钲 | Wenzheng Jiang' : 'Wenzheng Jiang';
+        langToggle.lang = chinese ? 'en' : 'zh-CN';
+        langToggle.textContent = chinese ? 'EN' : '中文';
+        langToggle.setAttribute('aria-label', chinese ? 'Switch to English' : '切换到中文');
+        translations.forEach(entry => {
+          entry.element.innerHTML = entry[lang] ?? entry.en;
+        });
+        attributes.forEach(entry => entry.element.setAttribute(entry.attr, entry[lang]));
+        newsToggle.innerHTML = newsList.classList.contains('expanded') ? STRINGS[lang].less : STRINGS[lang].more;
+        publicationToggle.innerHTML = publicationsExpanded ? STRINGS[lang].less : STRINGS[lang].more;
+        backToTop.title = STRINGS[lang].backToTop;
+        backToTop.setAttribute('aria-label', backToTop.title);
+        syncNav();
+      }
+      langToggle.addEventListener('click', () => {
+        // Different line lengths can shift the section or paper being read.
+        const anchor = Array.from(document.querySelectorAll('main > section, .publication-row, .news-item, .site-footer'))
+          .filter(el => el.getClientRects().length && el.getBoundingClientRect().top <= 115).pop();
+        const top = anchor?.getBoundingClientRect().top;
+        lang = lang === 'en' ? 'cn' : 'en';
+        try { localStorage.setItem('homepage-lang', lang); } catch {}
+        applyLang();
+        if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
+      });
+      langToggle.hidden = false;
+      if (lang === 'cn') applyLang();
     })();
   </script>
   <script>
