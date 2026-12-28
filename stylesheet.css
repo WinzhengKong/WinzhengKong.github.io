@@ -126,7 +126,6 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); }
 }
 .profile-header { grid-area: name; align-self: end; position: relative; }
 .profile-header h1 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 19px; font-size: clamp(32px, 3vw, 39px); letter-spacing: -.035em; line-height: 1.15; }
-.profile-name-cn { font-size: .72em; border-left: 1px solid var(--outline); padding-left: 19px; letter-spacing: .06em; }
 .profile-role { margin-top: 6px; color: var(--blue); font-size: 17px; line-height: 26px; height: 26px; font-weight: 500; }
 .profile-role-labels > span { grid-area: 1/1; justify-self: start; white-space: nowrap; }
 .profile-role-summary { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -208,14 +207,6 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); }
 .publication-row.paper-highlight { background: var(--tint); }
 .publication-row:focus { outline: none; }
 .publication-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.atlas-link { position: absolute; top: 30px; right: 0; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; }
-.atlas-link .icon { transition: transform .2s; }
-.atlas-link:hover .icon { transform: translateX(3px); }
-@media (max-width: 640px) {
-  .atlas-link { position: static; width: fit-content; margin-top: 13px; }
-  .research-section { display: flex; flex-direction: column; }
-  .research-section .atlas-link { order: 1; }
-}
 @media (prefers-reduced-motion: no-preference) {
   #paper-preview { animation: section-arrive .16s ease-out; }
   .publication-row { transition: background .26s; }
@@ -420,7 +411,6 @@ a:hover papertitle { color: var(--blue); }
   .circuit .signal { stroke-width: 3; }
   .circuit .nodes { stroke: currentColor; }
   .profile-header h1 { font-size: clamp(21px, 6vw, 31px); gap: 5px; }
-  .profile-name-cn { padding: 0; border: 0; width: 100%; }
   .profile-role { font-size: 14px; line-height: 21px; height: 21px; }
   .profile-photo figcaption { font-size: 12px; line-height: 1.4; margin-top: 8px; }
   .profile-photo-title { font-size: 14px; }

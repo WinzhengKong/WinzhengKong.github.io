@@ -16,19 +16,10 @@ Then visit <http://127.0.0.1:8080>.
 - Biography and research interests
 - News and publication filters
 - Publication cards with previews from News and Research Interests
-- A separate [Research Atlas](research-atlas.html) with paper search and a coauthor network
 - Education and awards
 
-Both pages are static and can be opened directly. Update profile content in `index.html`,
+The homepage is static. The former atlas URL redirects to the homepage. Update profile content in `index.html`,
 visual styling in `stylesheet.css`, and the portrait in `images/profile-photo.webp`.
-
-After editing publications in `index.html`, run `python scripts/sync_atlas.py`
-with Python 3.9+ and `beautifulsoup4` to refresh `assets/atlas-data.js`.
-For a new paper, add a unique `paper-…` row ID, a question in both languages,
-and a `TIMELINE` entry with the acceptance or release month and search keywords.
-The atlas shows the newest papers first, using entry order within each month.
-The network counts distinct coauthor names
-from the listed papers after removing equal-contribution markers.
 
 ## Visitor counter
 
